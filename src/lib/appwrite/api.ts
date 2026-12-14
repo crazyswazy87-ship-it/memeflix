@@ -1284,13 +1284,14 @@ export async function createPostComment({
     appwriteConfig.databaseId,
     appwriteConfig.postCollectionId,
     postId,
-    [Query.select(["$id", "creator.$id", "visibility"])]
+    [Query.select(["$id", "creator.$id", "creator.accountId", "visibility"])]
   );
   if (post.visibility && post.visibility !== "Everyone") {
     throw new Error("Comments are currently available on public posts only");
   }
 
   let parent: any = null;
+  let parentAccountId: string | null = null;
   if (parentId) {
     parent = await databases.getDocument(
       appwriteConfig.databaseId,
@@ -1299,6 +1300,13 @@ export async function createPostComment({
       [Query.select(["$id", "postId", "userId"])]
     );
     if (parent.postId !== postId) throw new Error("Reply must belong to this post");
+    const parentUser = await databases.getDocument(
+      appwriteConfig.databaseId,
+      appwriteConfig.userCollectionId,
+      parent.userId,
+      [Query.select(["accountId"])]
+    );
+    parentAccountId = parentUser.accountId ?? null;
   }
 
   const comment = await databases.createDocument(
@@ -1326,7 +1334,7 @@ export async function createPostComment({
     ]
   );
 
-  const receiver = parent?.userId ?? idOf(post.creator);
+  const receiver = parent ? parentAccountId : post.creator?.accountId;
   void createNotification({
     type: parent ? "comment_reply" : "comment",
     receiver: receiver ?? "",
@@ -1409,9 +1417,15 @@ export async function reactToComment({
     commentId,
     [Query.select(["$id", "postId", "userId"])]
   );
+  const commentUser = await databases.getDocument(
+    appwriteConfig.databaseId,
+    appwriteConfig.userCollectionId,
+    comment.userId,
+    [Query.select(["accountId"])]
+  );
   void createNotification({
     type: "comment_reaction",
-    receiver: comment.userId,
+    receiver: commentUser.accountId,
     sender: userId,
     postId: comment.postId,
     eventId: stableId("reaction", [commentId, userId, reaction]),
