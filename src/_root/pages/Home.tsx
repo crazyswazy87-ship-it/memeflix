@@ -62,6 +62,7 @@ const Home = () => {
                 <option value="trending">Trending</option>
                 <option value="mostLiked">Most liked</option>
                 <option value="mostReused">Most reused</option>
+                <option value="mostCommented">Most commented</option>
               </select>
               <label className="sr-only" htmlFor="home-feed-aura">Filter by Aura</label>
               <select
