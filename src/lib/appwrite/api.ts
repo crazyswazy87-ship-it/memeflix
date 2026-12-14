@@ -1212,6 +1212,16 @@ export async function createPostComment({
   if (!postId || !userId || !cleanText) throw new Error("A post and comment are required");
   if (cleanText.length > 2000) throw new Error("Comments must be 2,000 characters or fewer");
 
+  const post = await databases.getDocument(
+    appwriteConfig.databaseId,
+    appwriteConfig.postCollectionId,
+    postId,
+    [Query.select(["$id", "creator.$id", "visibility"])]
+  );
+  if (post.visibility && post.visibility !== "Everyone") {
+    throw new Error("Comments are currently available on public posts only");
+  }
+
   const comment = await databases.createDocument(
     appwriteConfig.databaseId,
     appwriteConfig.commentsCollectionId,
@@ -1225,12 +1235,6 @@ export async function createPostComment({
   );
 
   try {
-    const post = await databases.getDocument(
-      appwriteConfig.databaseId,
-      appwriteConfig.postCollectionId,
-      postId,
-      [Query.select(["$id", "creator.$id"])]
-    );
     const creatorId = idOf(post.creator);
     if (creatorId) {
       void createNotification({
