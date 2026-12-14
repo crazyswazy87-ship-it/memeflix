@@ -839,7 +839,8 @@ export type HomeFeedSort =
   | "latest"
   | "trending"
   | "mostLiked"
-  | "mostReused";
+  | "mostReused"
+  | "mostCommented";
 
 /** Cursor-paginated Home feed. Every sort uses the matching indexed counter/score. */
 export async function getRecentPosts({
@@ -857,6 +858,7 @@ export async function getRecentPosts({
     trending: "trendingScore",
     mostLiked: "likesCount",
     mostReused: "repostCount",
+    mostCommented: "commentsCount",
   };
   const queries = [
     ...(aura ? [Query.equal("aura", aura)] : []),
