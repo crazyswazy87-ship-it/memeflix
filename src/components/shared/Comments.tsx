@@ -141,7 +141,7 @@ const Comments = ({ postId, isOpen }: CommentsProps) => {
   const [sort, setSort] = useState<CommentSort>("first");
   const [text, setText] = useState("");
   const [replyTo, setReplyTo] = useState<PostComment | null>(null);
-  const { data, isPending, isError } =
+  const { data, isPending, isError, fetchNextPage, hasNextPage, isFetchingNextPage } =
     useGetPostComments(postId, sort, user.profileId);
   const { mutateAsync: createComment, isPending: isSubmitting } =
     useCreatePostComment();
@@ -150,8 +150,8 @@ const Comments = ({ postId, isOpen }: CommentsProps) => {
   useCommentsRealtime(postId, isOpen);
 
   const threads = useMemo(
-    () => makeThread((data?.documents ?? []) as PostComment[]),
-    [data?.documents]
+    () => makeThread((data?.pages.flatMap((page) => page.documents ?? []) ?? []) as PostComment[]),
+    [data?.pages]
   );
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
@@ -261,6 +261,16 @@ const Comments = ({ postId, isOpen }: CommentsProps) => {
             />
           ))}
         </ol>
+      )}
+      {hasNextPage && (
+        <button
+          type="button"
+          onClick={() => void fetchNextPage()}
+          disabled={isFetchingNextPage}
+          className="self-center rounded-lg border border-dark-4 px-4 py-2 text-sm text-white disabled:opacity-50"
+        >
+          {isFetchingNextPage ? "Loading…" : "Load more comments"}
+        </button>
       )}
     </section>
   );
