@@ -57,20 +57,6 @@ const {
           className="search-topper"
         />
 
-        <label className="sr-only" htmlFor="explore-aura">Filter by Aura</label>
-        <select
-          id="explore-aura"
-          aria-label="Filter by Aura"
-          className="rounded-xl border border-dark-4 bg-dark-3 px-3 py-2 text-sm text-white"
-          value={aura}
-          onChange={(event) => setAura(event.target.value)}
-        >
-          <option value="">All Auras</option>
-          {AURA_OPTIONS.map((item) => (
-            <option key={item} value={item}>{item}</option>
-          ))}
-        </select>
-
         <div className="right-filter">
             <SimpleTooltip text="Trending">
               <p onClick={() => setMode("trending")}>
@@ -100,6 +86,22 @@ const {
               </p>
             </SimpleTooltip>
         </div>
+      </div>
+
+      <div className="flex w-full max-w-[420px] items-center px-2 py-2">
+        <label className="sr-only" htmlFor="explore-aura">Filter by Aura</label>
+        <select
+          id="explore-aura"
+          aria-label="Filter by Aura"
+          className="w-full rounded-xl border border-dark-4 bg-dark-3 px-3 py-2 text-sm text-white"
+          value={aura}
+          onChange={(event) => setAura(event.target.value)}
+        >
+          <option value="">All Auras</option>
+          {AURA_OPTIONS.map((item) => (
+            <option key={item} value={item}>{item}</option>
+          ))}
+        </select>
       </div>
 
       {/* FEED */}
