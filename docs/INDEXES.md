@@ -26,7 +26,7 @@ Home feed orders by `$createdAt` (built-in index). Aura-filtered sort queries ne
 ## comments
 Attributes: `postId` string, `parentId` string (empty for top-level comments), `userId` string, `username` string, `imageUrl` string, `text` string, `helpfulCount` / `funnyCount` / `educationalCount` / `darkHumourCount` / `dadJokesCount` integers (default 0), and `reactionsCount` integer (default 0).
 
-Enable Document security. The client assigns public read permission and author-only update/delete permission to each comment. Comments are accepted only on public posts by the app API; strict enforcement against direct client API writes needs server-side validation.
+Enable Document security. Allow collection-level create for authenticated users and leave collection-level read/update/delete disabled. The client assigns public read permission and author-only update/delete permission to each comment. Comments are accepted only on public posts by the app API; strict enforcement against direct client API writes needs server-side validation.
 
 | Key | Type | Attributes | Order | Used by |
 |---|---|---|---|---|
@@ -39,7 +39,7 @@ Add `commentsCount` as an integer attribute with default 0 to `posts`. Create th
 ## comment_reactions
 Attributes: `commentId` string, `userId` string, `reaction` enum/string (`helpful`, `funny`, `educational`, `darkHumour`, `dadJokes`).
 
-Enable Document security. Reaction records are private to the reacting user.
+Enable Document security. Allow authenticated create at the collection level and keep collection-level read/update/delete disabled. Each reaction document is private to its reacting user.
 
 | Key | Type | Attributes | Used by |
 |---|---|---|---|
