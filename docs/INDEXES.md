@@ -97,6 +97,3 @@ Attributes: `totalLikes` int, `totalSaves` int, `totalReposts` int, `updatedAt` 
 
 ### Before adding a UNIQUE index
 Existing duplicates make index creation fail. Check first, remove duplicates, then create.
-
-### Before adding a UNIQUE index
-Existing duplicates make index creation fail. Check first, remove duplicates, then create.
