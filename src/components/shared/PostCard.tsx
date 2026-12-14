@@ -77,6 +77,7 @@ type Post = Models.Document & {
   likes: Models.Document[];
   originalPostId: string | null;
   repostCount: number;
+  commentsCount?: number;
   savesCount?: number;
   creator: {
     $id: string;
@@ -939,13 +940,14 @@ const PostCard = ({ post }: PostCardProps) => {
                 <button
                   type="button"
                   className="comment-action-button"
-                  aria-label="View comments"
+                  aria-label={`View comments (${post.commentsCount ?? 0})`}
                 >
                   <img
                     src={commentIcon}
                     alt=""
                     className="gengeng"
                   />
+                  <span className="kount">{formatCountRepost(post.commentsCount ?? 0)}</span>
                 </button>
               </DrawerTrigger>
 
