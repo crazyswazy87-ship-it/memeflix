@@ -1221,7 +1221,8 @@ export async function getPostComments(
     [
       Query.equal("postId", postId),
       descending ? Query.orderDesc(orderAttribute) : Query.orderAsc(orderAttribute),
-      Query.limit(100),
+      Query.limit(50),
+      ...(pageParam ? [Query.cursorAfter(pageParam)] : []),
       Query.select([
         "$id", "postId", "parentId", "userId", "username", "imageUrl", "text",
         "helpfulCount", "funnyCount", "educationalCount", "darkHumourCount",
@@ -1286,6 +1287,16 @@ export async function createPostComment({
     postId,
     [Query.select(["$id", "creator.$id", "creator.accountId", "visibility"])]
   );
+  const currentAccount = await account.get();
+  const authorProfile = await databases.getDocument(
+    appwriteConfig.databaseId,
+    appwriteConfig.userCollectionId,
+    userId,
+    [Query.select(["accountId"])]
+  );
+  if (authorProfile.accountId !== currentAccount.$id) {
+    throw new Error("You can only comment as your signed-in profile");
+  }
   if (post.visibility && post.visibility !== "Everyone") {
     throw new Error("Comments are currently available on public posts only");
   }
@@ -1329,8 +1340,8 @@ export async function createPostComment({
     },
     [
       Permission.read(Role.any()),
-      Permission.update(Role.user(userId)),
-      Permission.delete(Role.user(userId)),
+      Permission.update(Role.user(authorProfile.accountId)),
+      Permission.delete(Role.user(authorProfile.accountId)),
     ]
   );
 
@@ -1362,6 +1373,16 @@ export async function reactToComment({
   reaction: CommentReaction;
 }) {
   const field = COMMENT_REACTION_FIELDS[reaction];
+  const currentAccount = await account.get();
+  const reactingProfile = await databases.getDocument(
+    appwriteConfig.databaseId,
+    appwriteConfig.userCollectionId,
+    userId,
+    [Query.select(["accountId"])]
+  );
+  if (reactingProfile.accountId !== currentAccount.$id) {
+    throw new Error("You can only react as your signed-in profile");
+  }
   const existing = await databases.listDocuments(
     appwriteConfig.databaseId,
     appwriteConfig.commentReactionsCollectionId,
@@ -1402,9 +1423,9 @@ export async function reactToComment({
       stableId("cr", [commentId, userId]),
       { commentId, userId, reaction },
       [
-        Permission.read(Role.user(userId)),
-        Permission.update(Role.user(userId)),
-        Permission.delete(Role.user(userId)),
+        Permission.read(Role.user(reactingProfile.accountId)),
+        Permission.update(Role.user(reactingProfile.accountId)),
+        Permission.delete(Role.user(reactingProfile.accountId)),
       ]
     );
     await bumpCounter(appwriteConfig.commentsCollectionId, commentId, "reactionsCount", 1);
