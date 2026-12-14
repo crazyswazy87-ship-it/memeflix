@@ -1,0 +1,1321 @@
+
+#root {
+  max-width: 1280px;
+  margin: 0 auto;
+  text-align: center;
+  --heist:red;
+  --kibla:black;
+  --ty:azure;
+  --nyphomaniac: linear-gradient( 179deg,  rgba(0,0,0,1) 9.2%, rgba(127,16,16,1) 103.9% );
+  --masekunde:0.3s;
+  --primary-500: rgb(230, 52, 52);
+  --primary-600: #fe0202;
+  --secondary-500: #FFB620;
+  --off-white: #D0DFFF;
+  --red: #FF5A5A;
+  --dark-1: #000000;
+  --dark-2: #09090A;
+  --dark-3: #101012;
+  --dark-4: #1F1F22;
+  --light-1: #FFFFFF;
+  --light-2: #EFEFEF;
+  --light-3: #7878A3;
+  --light-4: #5C5C7B;
+  --wabling:rgba(255, 255, 255, 0.1);
+   --wablingkibla:rgba(4, 0, 0, 0.245);
+  --fontangkor:'Angor',san-serif;
+  --fontbelleza: 'Beleza',san-serif;
+  --fontRobik:"Rubik Burned", system-ui;
+  text-shadow: 2px 2px 9px var(--kibla);
+  --gap: 1.25rem;
+  --speed: 0.55s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --closed: 5rem;
+  --open: 30rem;
+  --accent: red;
+}
+
+/* ============================================================
+   Prompt Input
+   ============================================================ */
+
+.prompt-wrapper {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+/* ============================================================
+   Hidden File Input
+   ============================================================ */
+
+.prompt-hidden-input {
+  display: none;
+}
+
+/* ============================================================
+   Morphing Text
+   ============================================================ */
+
+.prompt-morphing-text {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  transition:
+    width 0.3s
+    cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.prompt-morphing-measure {
+  visibility: hidden;
+  white-space: nowrap;
+  padding-left: 4px;
+  padding-right: 4px;
+}
+
+.prompt-morphing-visible {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  animation:
+    prompt-morph-in 0.3s ease-out;
+}
+
+@keyframes prompt-morph-in {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* ============================================================
+   Model Icons
+   ============================================================ */
+
+.prompt-model-icon {
+  width: 14px;
+  height: 14px;
+  object-fit: contain;
+}
+
+.prompt-model-icon-invert {
+  filter: invert(1);
+}
+
+.prompt-model-current-icon {
+  opacity: 0.7;
+  transition: opacity 0.2s ease;
+}
+
+.prompt-model-button:hover
+  .prompt-model-current-icon {
+  opacity: 1;
+}
+
+.prompt-model-option-icon {
+  width: 14px;
+  height: 14px;
+  opacity: 0.85;
+  object-fit: contain;
+  transition: opacity 0.2s ease;
+}
+
+.prompt-model-option:hover
+  .prompt-model-option-icon {
+  opacity: 1;
+}
+
+/* ============================================================
+   Attachment Tab
+   ============================================================ */
+
+.prompt-attachment-tab {
+  position: relative;
+  z-index: 0;
+  width: 100%;
+  overflow: hidden;
+}
+
+.prompt-attachment-list {
+  position: absolute;
+  bottom: -8px;
+  left: 20px;
+  right: 20px;
+
+  height: 68px;
+
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+
+  padding:
+    8px 8px 4px;
+
+  overflow-x: auto;
+
+  border:
+    1px solid
+    hsl(var(--border));
+
+  border-bottom: 0;
+
+  background:
+    hsl(var(--muted));
+
+  border-radius:
+    16px 16px 0 0;
+}
+
+/* ============================================================
+   Attachment Scrollbar
+   ============================================================ */
+
+.prompt-attachment-list::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+  background: transparent;
+}
+
+.prompt-attachment-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.prompt-attachment-list::-webkit-scrollbar-thumb {
+  background: transparent;
+  border-radius: 4px;
+}
+
+.prompt-attachment-list:hover::-webkit-scrollbar-thumb {
+  background:
+    hsl(
+      var(--muted-foreground) /
+      0.3
+    );
+}
+
+/* ============================================================
+   Attachment Thumbnail
+   ============================================================ */
+
+.prompt-attachment-thumb {
+  position: relative;
+
+  flex-shrink: 0;
+
+  width: 48px;
+  height: 48px;
+
+  overflow: hidden;
+
+  padding: 0;
+
+  border:
+    1px solid
+    hsl(var(--border));
+
+  border-radius: 12px;
+
+  background:
+    hsl(var(--muted));
+
+  outline: none;
+
+  cursor: pointer;
+
+  transition:
+    transform 0.2s
+    cubic-bezier(
+      0.175,
+      0.885,
+      0.32,
+      1.275
+    );
+
+  animation:
+    prompt-attachment-enter
+    0.4s ease-out;
+}
+
+.prompt-attachment-thumb:hover {
+  transform: scale(1.04);
+}
+
+.prompt-attachment-thumb:active {
+  transform: scale(0.96);
+}
+
+@keyframes prompt-attachment-enter {
+  from {
+    opacity: 0;
+    transform:
+      translateY(-12px)
+      scale(0.9);
+  }
+
+  to {
+    opacity: 1;
+    transform:
+      translateY(0)
+      scale(1);
+  }
+}
+
+.prompt-attachment-image {
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+
+  user-select: none;
+}
+
+/* ============================================================
+   Attachment Overlay
+   ============================================================ */
+
+.prompt-attachment-overlay {
+  position: absolute;
+  inset: 0;
+
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-end;
+
+  background: transparent;
+
+  transition:
+    background-color 0.2s ease;
+}
+
+.prompt-attachment-overlay.is-hovered {
+  background:
+    rgb(0 0 0 / 0.25);
+}
+
+.prompt-attachment-remove {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 16px;
+  height: 16px;
+
+  margin: 4px;
+
+  border-radius: 9999px;
+
+  background:
+    hsl(var(--background) / 0.9);
+
+  color:
+    hsl(var(--foreground) / 0.7);
+
+  box-shadow:
+    0 1px 3px
+    rgb(0 0 0 / 0.12);
+
+  opacity: 0;
+  transform: scale(0.5);
+
+  pointer-events: none;
+
+  transition:
+    all 0.2s
+    cubic-bezier(
+      0.175,
+      0.885,
+      0.32,
+      1.275
+    );
+}
+
+.prompt-attachment-remove.is-visible {
+  opacity: 1;
+  transform: scale(1);
+  pointer-events: auto;
+}
+
+.prompt-attachment-remove:hover {
+  background:
+    hsl(var(--background));
+
+  color:
+    hsl(var(--foreground));
+
+  transform: scale(1.1);
+}
+
+/* ============================================================
+   Main Card
+   ============================================================ */
+
+.prompt-card {
+  position: relative;
+
+  z-index: 10;
+
+  width: 450px;
+  justify-self: center;
+  align-self: center;
+
+  border:
+    1px solid gray;
+
+  border-radius: 27.5px;
+
+  background:
+    hsl(var(--card));
+
+  box-shadow:
+    0 1px 2px
+    rgb(0 0 0 / 0.05);
+}
+
+.prompt-card:hover {
+  border-color:
+    hsl(var(--border) / 0.8);
+}
+
+.prompt-card:focus-within {
+  border-color:var(--wabling);
+
+  box-shadow:
+    0 0 0 1px
+    hsl(var(--ring) / 0.2);
+}
+
+.prompt-card-expanded {
+  cursor: text;
+}
+
+.prompt-card:not(
+  .prompt-card-expanded
+) {
+  cursor: default;
+}
+
+/* ============================================================
+   Textarea
+   ============================================================ */
+
+.prompt-textarea {
+  position: absolute;
+
+  top: 0;
+  left: 0;
+  right: 0;
+
+  z-index: 1;
+
+  width: 100%;
+
+  resize: none;
+
+  padding:
+    14px 48px 14px 16px;
+
+  background: transparent;
+
+  border: 0;
+  outline: none;
+
+  color:
+    hsl(var(--foreground));
+
+  font-size: 14px;
+  line-height: 22px;
+
+  cursor: text;
+
+  opacity: 0;
+  transform:
+    scale(0.95)
+    translateY(-4px);
+
+  pointer-events: none;
+
+  overflow-y: hidden;
+}
+
+.prompt-textarea-expanded {
+  opacity: 1;
+
+  transform:
+    scale(1)
+    translateY(0);
+  
+  pointer-events: auto;
+  background-color:var(--wabling);
+  border-radius: 27px;
+}
+
+.prompt-textarea-scroll {
+  overflow-y: auto;
+}
+
+.prompt-textarea-recording {
+  pointer-events: none;
+}
+
+.prompt-textarea::placeholder {
+  color:
+    hsl(
+      var(--muted-foreground) /
+      0.8
+    );
+
+  font-weight: 500;
+}
+
+.prompt-textarea::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+  background: transparent;
+}
+
+.prompt-textarea::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.prompt-textarea::-webkit-scrollbar-thumb {
+  background: transparent;
+  border-radius: 4px;
+}
+
+.prompt-textarea:hover::-webkit-scrollbar-thumb {
+  background:
+    hsl(
+      var(--muted-foreground) /
+      0.3
+    );
+}
+
+/* ============================================================
+   Fades
+   ============================================================ */
+
+.prompt-top-fade {
+  position: absolute;
+
+  left: 16px;
+  right: 48px;
+  top: 0;
+
+  z-index: 2;
+
+  height: 32px;
+
+  background:
+    linear-gradient(
+      to bottom,
+      hsl(var(--card)),
+      hsl(var(--card) / 0.9),
+      transparent
+    );
+
+  pointer-events: none;
+}
+
+.prompt-bottom-fade {
+  position: absolute;
+
+  left: 16px;
+  right: 48px;
+
+  z-index: 2;
+
+  height: 32px;
+
+  background:
+    linear-gradient(
+      to top,
+      hsl(var(--card)),
+      hsl(var(--card) / 0.9),
+      transparent
+    );
+
+  pointer-events: none;
+}
+
+/* ============================================================
+   Collapsed Placeholder
+   ============================================================ */
+
+.prompt-placeholder {
+  position: absolute;
+
+  inset-inline: 0;
+
+  top: 0;
+
+  z-index: 1;
+
+  width: 100%;
+
+  padding:
+    15px 48px;
+
+  text-align: left;
+
+  border: 0;
+
+  background: transparent;
+
+  color:
+    hsl(
+      var(--muted-foreground) /
+      0.8
+    );
+
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 17px;
+
+  cursor: text;
+
+  outline: none;
+
+  opacity: 0;
+
+  transform:
+    scale(1.05)
+    translateY(4px);
+
+  pointer-events: none;
+}
+
+.prompt-placeholder-visible {
+  opacity: 1;
+
+  transform:
+    scale(1)
+    translateY(0);
+
+  pointer-events: auto;
+}
+
+/* ============================================================
+   Bottom Actions
+   ============================================================ */
+
+.prompt-bottom-actions {
+  position: absolute;
+
+  bottom: 8px;
+  left: 12px;
+  right: 48px;
+
+  z-index: 10;
+
+  display: flex;
+  align-items: center;
+
+  gap: 0;
+
+  opacity: 0;
+
+  filter: blur(4px);
+
+  transform:
+    translateY(8px);
+
+  pointer-events: none;
+
+  transition:
+    all 0.3s
+    cubic-bezier(
+      0.175,
+      0.885,
+      0.32,
+      1.275
+    );
+}
+
+.prompt-actions-visible {
+  opacity: 1;
+
+  filter: blur(0);
+
+  transform:
+    translateY(0);
+
+  pointer-events: auto;
+}
+
+/* ============================================================
+   Model Button
+   ============================================================ */
+
+.prompt-model-wrapper {
+  position: relative;
+}
+
+.prompt-model-button {
+  display: flex;
+  align-items: center;
+
+  gap: 4px;
+
+  padding:
+    4px 8px;
+
+  border: 0;
+
+  border-radius: 9999px;
+
+  background: var(--heist);
+  margin-right: 8px;
+  letter-spacing: 0.5px;
+  font-weight: 500;
+
+
+  color:azure;
+
+  outline: none;
+
+  cursor: default;
+
+  transition:
+    all 0.2s ease;
+}
+
+.prompt-model-button:hover,
+.prompt-model-button-open {
+  background:
+    hsl(
+      var(--accent) /
+      0.6
+    );
+
+  color:
+    hsl(var(--foreground));
+}
+
+.prompt-control-text {
+  font-size: 12px;
+  font-weight: 600;
+
+  user-select: none;
+}
+
+/* ============================================================
+   Model Menu
+   ============================================================ */
+
+.prompt-model-menu {
+  position: absolute;
+
+  bottom: 100%;
+  left: 0;
+
+  z-index: 50;
+
+  width: 176px;
+
+  margin-bottom: 10px;
+
+  padding: 4px;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 2px;
+
+  border:
+    1px solid
+    hsl(var(--border));
+
+  border-radius: 16px;
+
+  background: var(--wabling);
+  backdrop-filter: blur(15px) saturate(150%);
+  -webkit-backdrop-filter: blur(12px) saturate(150%);
+  overflow-y: scroll;
+
+  box-shadow:
+    0 20px 35px
+    rgb(0 0 0 / 0.12);
+
+  opacity: 0;
+
+  transform:
+    scale(0.95)
+    translateY(12px);
+
+  pointer-events: none;
+
+  transition:
+    all 0.4s
+    cubic-bezier(
+      0.175,
+      0.885,
+      0.32,
+      1.275
+    );
+}
+
+.prompt-model-menu::-webkit-scrollbar
+{
+  width: 0;
+}
+
+.prompt-model-menu-open {
+  opacity: 1;
+
+  transform:
+    scale(1)
+    translateY(0);
+
+  pointer-events: auto;
+
+  transition-timing-function:
+    cubic-bezier(
+      0.34,
+      1.56,
+      0.64,
+      1
+    );
+}
+
+.prompt-model-menu-inner {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 2px;
+}
+
+.prompt-model-hover {
+  position: absolute;
+
+  left: 0;
+  right: 0;
+  top: 0;
+
+  z-index: -10;
+
+  height: 32px;
+
+  border-radius: 12px;
+
+  background:
+    hsl(var(--accent));
+
+  pointer-events: none;
+}
+
+.prompt-model-option {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  width: 100%;
+  height: 32px;
+
+  padding:
+    6px 10px;
+
+  border: 0;
+
+  border-radius: 12px;
+
+  background: transparent;
+
+  color:
+    hsl(
+      var(--foreground) /
+      0.8
+    );
+
+  text-align: left;
+
+  font-size: 12px;
+  font-weight: 500;
+
+  outline: none;
+
+  cursor: default;
+
+  transition:
+    transform 0.15s ease;
+}
+
+.prompt-model-option:active {
+  transform: scale(0.98);
+}
+
+.prompt-model-option-content {
+  display: flex;
+  align-items: center;
+
+  gap: 8px;
+}
+
+/* ============================================================
+   Effort Button
+   ============================================================ */
+
+.prompt-effort-button {
+  display: flex;
+  align-items: center;
+
+  gap: 4px;
+
+  padding:
+    4px 8px;
+
+  border: 0;
+
+  border-radius: 9999px;
+
+  background: var(--wabling);
+
+  color:
+    hsl(
+      var(--foreground) /
+      0.5
+    );
+
+  outline: none;
+
+  cursor: default;
+
+  transition:
+    all 0.2s ease;
+}
+
+.prompt-effort-button:hover {
+  background:
+    hsl(
+      var(--accent) /
+      0.6
+    );
+
+  color:
+    hsl(var(--foreground));
+}
+
+/* ============================================================
+   Add Button
+   ============================================================ */
+
+.prompt-add-button {
+  margin-left: auto;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 28px;
+  height: 28px;
+
+  padding: 0;
+
+  border: 0;
+
+  border-radius: 9999px;
+
+  background: transparent;
+
+  color:
+    hsl(
+      var(--foreground) /
+      0.5
+    );
+
+  outline: none;
+
+  cursor: default;
+
+  transition:
+    all 0.2s ease;
+}
+
+.prompt-add-button:hover {
+  background:
+    hsl(
+      var(--accent) /
+      0.6
+    );
+
+  color:
+    hsl(var(--foreground));
+}
+
+.prompt-add-button:disabled {
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+/* ============================================================
+   Audio Visualizer
+   ============================================================ */
+
+.prompt-audio-visualizer {
+  position: absolute;
+
+  right: 48px;
+  bottom: 8px;
+
+  z-index: 10;
+
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+
+  gap: 3px;
+
+  height: 32px;
+
+  width: 0;
+
+  opacity: 0;
+
+  transform:
+    translateX(16px);
+
+  pointer-events: none;
+
+  transition:
+    all 0.4s
+    cubic-bezier(
+      0.175,
+      0.885,
+      0.32,
+      1.275
+    );
+}
+
+.prompt-audio-visible {
+  width: 64px;
+
+  opacity: 1;
+
+  transform:
+    translateX(0);
+}
+
+.prompt-audio-bar {
+  width: 4px;
+
+  min-height: 4px;
+
+  border-radius: 9999px;
+
+  background:
+    hsl(var(--primary));
+
+  transition:
+    height 0.075s ease-out;
+}
+
+/* ============================================================
+   Main Action Button
+   ============================================================ */
+
+.prompt-action-button {
+  position: absolute;
+
+  right: 8px;
+  bottom: 8px;
+
+  z-index: 10;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 32px;
+  height: 32px;
+
+  padding: 0;
+
+  border: 0;
+
+  border-radius: 9999px;
+
+  background:
+    hsl(var(--primary));
+
+  color:
+    hsl(var(--primary-foreground));
+
+  outline: none;
+
+  cursor: default;
+
+  transition:
+    opacity 0.3s ease;
+}
+
+.prompt-action-button:hover {
+  opacity: 0.9;
+}
+
+.prompt-action-button:focus-visible {
+  box-shadow:
+    0 0 0 2px
+    hsl(var(--ring));
+}
+
+.prompt-action-icons {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  height: 100%;
+}
+
+.prompt-action-icon {
+  position: absolute;
+
+  inset: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  opacity: 0;
+
+  transform:
+    scale(0.5)
+    rotate(45deg);
+
+  filter:
+    blur(1px);
+
+  pointer-events: none;
+
+  transition:
+    all 0.3s
+    cubic-bezier(
+      0.175,
+      0.885,
+      0.32,
+      1.275
+    );
+}
+
+.prompt-action-icon-visible {
+  opacity: 1;
+
+  transform:
+    scale(1)
+    rotate(0deg);
+
+  filter: blur(0);
+
+  pointer-events: auto;
+}
+
+/* ============================================================
+   Gallery Modal
+   ============================================================ */
+
+.prompt-gallery-modal {
+  position: fixed;
+
+  inset: 0;
+
+  z-index: 100;
+
+  cursor: default;
+}
+
+.prompt-gallery-backdrop {
+  position: absolute;
+
+  inset: 0;
+
+  background:
+    hsl(var(--background) / 0.7);
+
+  backdrop-filter:
+    blur(12px);
+
+  transition:
+    opacity 0.4s ease;
+}
+
+.prompt-gallery-image-container {
+  position: fixed;
+
+  overflow: hidden;
+
+  background:
+    hsl(var(--muted));
+}
+
+.prompt-gallery-image {
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+
+  user-select: none;
+}
+
+.prompt-gallery-close {
+  position: fixed;
+
+  right: 16px;
+  top: 16px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 36px;
+  height: 36px;
+
+  padding: 0;
+
+  border: 0;
+
+  border-radius: 9999px;
+
+  background:
+    hsl(var(--card) / 0.9);
+
+  color:
+    hsl(
+      var(--foreground) /
+      0.7
+    );
+
+  box-shadow:
+    0 4px 12px
+    rgb(0 0 0 / 0.12);
+
+  backdrop-filter:
+    blur(8px);
+
+  outline: none;
+
+  cursor: pointer;
+
+  transition:
+    all 0.3s
+    cubic-bezier(
+      0.175,
+      0.885,
+      0.32,
+      1.275
+    );
+}
+
+.prompt-gallery-close:hover {
+  background:
+    hsl(var(--card));
+
+  color:
+    hsl(var(--foreground));
+}
+
+.prompt-gallery-close.is-disabled {
+  pointer-events: none;
+}
+
+.prompt-gallery-close-icon {
+  transform: scale(1.5);
+}
+
+/* ============================================================
+   Reduced Motion
+   ============================================================ */
+
+@media (
+  prefers-reduced-motion: reduce
+) {
+  .prompt-wrapper *,
+  .prompt-wrapper *::before,
+  .prompt-wrapper *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.prompt-visibility-icon {
+  width: 18px;
+  height: 18px;
+  min-width: 18px;
+  min-height: 18px;
+  max-width: 18px;
+  max-height: 18px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.prompt-visibility-icon img {
+  width: 100%;
+  height: 100%;
+
+  max-width: 100%;
+  max-height: 100%;
+
+  object-fit: contain;
+  object-position: center;
+
+  display: block;
+  flex-shrink: 0;
+}
+
+/* Add these rules to your existing PromptInput.css. */
+.prompt-action-button-loading,
+.prompt-action-button:disabled {
+  background: #777 !important;
+  color: #fff !important;
+  opacity: 0.78;
+  cursor: wait;
+}
+
+.prompt-action-button-loading {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+}
+
+.prompt-publish-spinner {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  flex: 0 0 14px;
+  border: 2px solid rgb(255 255 255 / 35%);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: prompt-publish-spin 0.7s linear infinite;
+}
+
+.prompt-action-icons-hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+@keyframes prompt-publish-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

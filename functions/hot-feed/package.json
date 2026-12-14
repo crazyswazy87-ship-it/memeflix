@@ -1,0 +1,9 @@
+{
+  "name": "memeflix-hot-feed",
+  "private": true,
+  "type": "module",
+  "main": "src/main.ts",
+  "scripts": { "typecheck": "tsc -p tsconfig.json" },
+  "dependencies": { "node-appwrite": "^17.0.0", "ioredis": "^5.4.0" },
+  "devDependencies": { "@types/node": "^22.0.0", "typescript": "~5.9.3" }
+}

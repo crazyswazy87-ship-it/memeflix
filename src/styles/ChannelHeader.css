@@ -1,0 +1,786 @@
+
+/* =========================================================
+   MEMEFLIX PROFILE HEADER
+   Responsive: XS / SM / MD / XL / XXL
+========================================================= */
+
+.ch {
+  --bg: #0f0f0f;
+  --surface: rgba(255, 255, 255, 0.1);
+  --surface-hover: rgba(255, 255, 255, 0.18);
+  --text: #f1f1f1;
+  --muted: #aaaaaa;
+
+  --banner-h: clamp(110px, 22vw, 260px);
+  --avatar-size: clamp(46px, 10vw, 150px);
+  --inner-pad-x: clamp(8px, 2.5vw, 40px);
+  --inner-pad-y: clamp(10px, 2vw, 28px);
+  --profile-gap: clamp(7px, 1.5vw, 24px);
+  --action-gap: clamp(5px, 0.8vw, 8px);
+  --button-height: clamp(32px, 3.2vw, 40px);
+  --social-size: clamp(29px, 3vw, 38px);
+
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+
+  height: 69%;
+  min-height: 0;
+
+  box-sizing: border-box;
+  overflow: hidden;
+  border-radius: clamp(12px, 2vw, 28px);
+
+  background: var(--bg);
+  color: var(--text);
+  font-family: Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+.ch *,
+.ch *::before,
+.ch *::after {
+  box-sizing: border-box;
+}
+
+/* =========================================================
+   BANNER
+========================================================= */
+
+.ch__banner {
+  position: absolute;
+  inset: 0 0 auto auto;
+  width: 100%;
+  height: var(--banner-h);
+  z-index: -1;
+  pointer-events: none;
+
+  -webkit-mask-image:
+    linear-gradient(to right, transparent 0%, #000 75%),
+    linear-gradient(to bottom, #000 40%, transparent 100%);
+  -webkit-mask-composite: source-in;
+
+  mask-image:
+    linear-gradient(to right, transparent 0%, #000 75%),
+    linear-gradient(to bottom, #000 40%, transparent 100%);
+  mask-composite: intersect;
+}
+
+.ch__banner img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 25%;
+  transform: scaleX(-1);
+  opacity: 0.55;
+}
+
+.ch__banner::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(60, 60, 60, 0.35),
+    rgba(15, 15, 15, 0.6)
+  );
+}
+
+/* =========================================================
+   INNER WRAPPER
+========================================================= */
+
+.ch__inner {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+
+  padding: var(--inner-pad-y) var(--inner-pad-x);
+}
+
+/* =========================================================
+   PROFILE GRID
+   Avatar beside details.
+   Actions sit below the details, aligned to flex-start.
+========================================================= */
+
+.ch__head {
+  display: grid;
+  grid-template-columns: var(--avatar-size) minmax(0, 1fr);
+  grid-template-areas:
+    "avatar meta"
+    "avatar actions";
+
+  column-gap: var(--profile-gap);
+  row-gap: clamp(7px, 1.5vw, 14px);
+
+  align-items: start;
+  width: 100%;
+  min-width: 0;
+}
+
+/* =========================================================
+   WAVY AVATAR — ORIGINAL EFFECT PRESERVED
+========================================================= */
+
+.wavy-circle {
+  --s: var(--avatar-size);
+
+  display: block;
+  grid-area: avatar;
+  align-self: start;
+
+  width: var(--s);
+  height: var(--s);
+  min-width: 0;
+  aspect-ratio: 1;
+
+  border: none;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center;
+
+  --g: /calc(var(--s) * 0.146) calc(var(--s) * 0.146)
+    radial-gradient(50% 50%, #000 99%, #0000 101%) no-repeat;
+
+  mask:
+    calc(50% + var(--s) * 0.399) calc(50% + var(--s) * 0.053) var(--g),
+    calc(50% + var(--s) * 0.319) calc(50% + var(--s) * 0.245) var(--g),
+    calc(50% + var(--s) * 0.154) calc(50% + var(--s) * 0.372) var(--g),
+    calc(50% + var(--s) * -0.053) calc(50% + var(--s) * 0.399) var(--g),
+    calc(50% + var(--s) * -0.245) calc(50% + var(--s) * 0.319) var(--g),
+    calc(50% + var(--s) * -0.372) calc(50% + var(--s) * 0.154) var(--g),
+    calc(50% + var(--s) * -0.399) calc(50% + var(--s) * -0.053) var(--g),
+    calc(50% + var(--s) * -0.319) calc(50% + var(--s) * -0.245) var(--g),
+    calc(50% + var(--s) * -0.154) calc(50% + var(--s) * -0.372) var(--g),
+    calc(50% + var(--s) * 0.053) calc(50% + var(--s) * -0.399) var(--g),
+    calc(50% + var(--s) * 0.245) calc(50% + var(--s) * -0.319) var(--g),
+    calc(50% + var(--s) * 0.372) calc(50% + var(--s) * -0.154) var(--g),
+    radial-gradient(calc(var(--s) * 0.443), #000 99%, #0000 101%) subtract,
+    calc(50% + var(--s) * 0.453) calc(50% + var(--s) * 0.188) var(--g),
+    calc(50% + var(--s) * 0.299) calc(50% + var(--s) * 0.389) var(--g),
+    calc(50% + var(--s) * 0.064) calc(50% + var(--s) * 0.486) var(--g),
+    calc(50% + var(--s) * -0.188) calc(50% + var(--s) * 0.453) var(--g),
+    calc(50% + var(--s) * -0.389) calc(50% + var(--s) * 0.299) var(--g),
+    calc(50% + var(--s) * -0.486) calc(50% + var(--s) * 0.064) var(--g),
+    calc(50% + var(--s) * -0.453) calc(50% + var(--s) * -0.188) var(--g),
+    calc(50% + var(--s) * -0.299) calc(50% + var(--s) * -0.389) var(--g),
+    calc(50% + var(--s) * -0.064) calc(50% + var(--s) * -0.486) var(--g),
+    calc(50% + var(--s) * 0.188) calc(50% + var(--s) * -0.453) var(--g),
+    calc(50% + var(--s) * 0.389) calc(50% + var(--s) * -0.299) var(--g),
+    calc(50% + var(--s) * 0.486) calc(50% + var(--s) * -0.064) var(--g);
+}
+
+/* Retain compatibility with existing avatar markup */
+.ch__avatar {
+  grid-area: avatar;
+  width: var(--avatar-size);
+  height: var(--avatar-size);
+  min-width: 0;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+/* =========================================================
+   PROFILE DETAILS
+========================================================= */
+
+.ch__meta {
+  grid-area: meta;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: clamp(3px, 0.7vw, 7px);
+
+  align-self: start;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+}
+
+.ch__title {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+
+  max-width: 100%;
+  min-width: 0;
+  margin: 0;
+
+  font-size: clamp(1.15rem, 2.8vw, 2.75rem);
+  line-height: 1.2;
+  font-weight: 750;
+  letter-spacing: -0.01em;
+  overflow-wrap: anywhere;
+}
+
+.ch__verified {
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 auto;
+
+  width: clamp(16px, 1.6vw, 26px);
+  height: clamp(16px, 1.6vw, 26px);
+
+  border-radius: 50%;
+  background: #cfcfcf;
+}
+
+.ch__username {
+  max-width: 100%;
+  color: var(--muted);
+  font-size: clamp(0.9rem, 1.3vw, 1.15rem);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.ch__bio {
+  max-width: 100%;
+  margin: 2px 0 0;
+  color: #d4d4d4;
+  font-size: clamp(0.9rem, 1.3vw, 1.15rem);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.ch__stats {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+
+  max-width: 100%;
+  min-width: 0;
+  margin: 5px 0 0;
+
+  color: var(--muted);
+  font-size: clamp(0.85rem, 1.2vw, 1.05rem);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.ch__stats > span {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.ch__dot {
+  color: #777;
+}
+
+/* =========================================================
+   ACTIONS
+   Main actions wrap into rows naturally.
+========================================================= */
+
+.ch__actions {
+  grid-area: actions;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+
+  align-content: flex-start;
+  align-items: center;
+  justify-content: flex-start;
+
+  gap: var(--action-gap);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  overflow: visible;
+}
+
+/* =========================================================
+   SOCIAL ICON ROW
+========================================================= */
+
+.thayo {
+  display: flex;
+  flex: 0 0 100%;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: flex-start;
+
+  gap: var(--action-gap);
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 2px 0 5px;
+
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.thayo::-webkit-scrollbar {
+  display: none;
+}
+
+.thayo .ch__btn {
+  flex: 0 0 var(--social-size);
+  width: var(--social-size);
+  min-width: var(--social-size);
+  height: var(--social-size);
+  min-height: var(--social-size);
+  padding: 0;
+}
+
+.damian {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: clamp(20px, 2.3vw, 28px);
+  object-fit: contain;
+}
+
+/* =========================================================
+   SHARED BUTTONS
+========================================================= */
+
+.ch__btn {
+  display: inline-flex;
+  flex: 0 1 auto;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(4px, 0.7vw, 8px);
+
+  min-width: 0;
+  min-height: var(--button-height);
+  max-width: 100%;
+  padding: 0 clamp(9px, 1.2vw, 16px);
+
+  color: var(--text);
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 999px;
+
+  font: 500 clamp(0.82rem, 1.1vw, 1rem)/1.2
+    Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.ch__btn:hover:not(:disabled) {
+  background: var(--surface);
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+.ch__btn--sub {
+  background: var(--surface);
+  border-color: transparent;
+}
+
+.ch__btn--sub:hover:not(:disabled) {
+  background: var(--surface-hover);
+}
+
+.ch__btn:focus-visible,
+.ch__next:focus-visible,
+.ch__more:focus-visible {
+  outline: 2px solid #3ea6ff;
+  outline-offset: 2px;
+}
+
+.ch__btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+/* =========================================================
+   VIDEO RAIL
+========================================================= */
+
+.ch__rail-wrap {
+  position: relative;
+  margin-top: clamp(10px, 2vw, 18px);
+}
+
+.ch__rail {
+  display: flex;
+  gap: clamp(8px, 1.5vw, 16px);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.ch__rail::-webkit-scrollbar {
+  display: none;
+}
+
+.ch__card {
+  flex: 0 0 88%;
+  min-width: 0;
+  scroll-snap-align: start;
+}
+
+.ch__thumb {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 14px;
+  background: #272727;
+}
+
+.ch__thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ch__chip {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  padding: 3px 6px;
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.8);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.ch__card-body {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.ch__card-title {
+  display: -webkit-box;
+  overflow: hidden;
+  margin: 0;
+  font-size: clamp(1rem, 1.3vw, 1.2rem);
+  line-height: 1.4;
+  font-weight: 600;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.ch__card-sub {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: clamp(0.85rem, 1vw, 1rem);
+  line-height: 1.45;
+}
+
+.ch__more {
+  display: grid;
+  place-items: center;
+  flex: none;
+  align-self: flex-start;
+  width: 36px;
+  height: 36px;
+  color: var(--text);
+  background: none;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.ch__more:hover {
+  background: var(--surface);
+}
+
+.ch__next {
+  position: absolute;
+  top: calc((100% - 70px) / 2);
+  right: 4px;
+  display: none;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  transform: translateY(-50%);
+  color: var(--text);
+  background: rgba(40, 40, 40, 0.85);
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.ch__next:hover {
+  background: rgba(70, 70, 70, 0.95);
+}
+
+/* =========================================================
+   XS — VERY NARROW SCREENS
+========================================================= */
+
+@media (max-width: 360px) {
+  .ch {
+    --avatar-size: 42px;
+    --inner-pad-x: 7px;
+    --inner-pad-y: 9px;
+    --profile-gap: 7px;
+    --action-gap: 4px;
+    --button-height: 30px;
+    --social-size: 28px;
+
+    border-radius: 10px;
+  }
+
+  .ch__head {
+    grid-template-columns: var(--avatar-size) minmax(0, 1fr);
+    column-gap: var(--profile-gap);
+    row-gap: 7px;
+  }
+
+  .wavy-circle {
+    --s: var(--avatar-size);
+    width: var(--s);
+    height: var(--s);
+  }
+
+  .ch__title {
+    font-size: 1.05rem;
+    gap: 4px;
+  }
+
+  .ch__verified {
+    width: 15px;
+    height: 15px;
+  }
+
+  .ch__username,
+  .ch__bio {
+    font-size: 0.82rem;
+  }
+
+  .ch__stats {
+    font-size: 0.8rem;
+  }
+
+  .ch__actions {
+    gap: 4px;
+  }
+
+  .ch__actions > .ch__btn {
+    min-height: 29px;
+    padding-inline: 7px;
+    font-size: 0.76rem;
+  }
+
+  .thayo {
+    gap: 4px;
+  }
+}
+
+/* =========================================================
+   SM — PHONES
+========================================================= */
+
+@media (min-width: 361px) and (max-width: 639px) {
+  .ch {
+    --avatar-size: clamp(48px, 15vw, 76px);
+    --inner-pad-x: 10px;
+    --inner-pad-y: 12px;
+    --profile-gap: 10px;
+    --action-gap: 5px;
+    --button-height: 32px;
+    --social-size: 31px;
+  }
+
+  .ch__head {
+    column-gap: var(--profile-gap);
+    row-gap: 8px;
+  }
+
+  .wavy-circle {
+    --s: var(--avatar-size);
+  }
+
+  .ch__title {
+    font-size: clamp(1.1rem, 4.2vw, 1.45rem);
+  }
+
+  .ch__username,
+  .ch__bio {
+    font-size: 0.9rem;
+  }
+
+  .ch__stats {
+    font-size: 0.85rem;
+  }
+
+  .ch__actions > .ch__btn {
+    font-size: 0.82rem;
+    padding-inline: 8px;
+  }
+}
+
+/* =========================================================
+   MD — TABLETS
+========================================================= */
+
+@media (min-width: 640px) and (max-width: 767px) {
+  .ch {
+    --avatar-size: 88px;
+    --inner-pad-x: 14px;
+    --inner-pad-y: 16px;
+  }
+
+  .ch__head {
+    column-gap: 14px;
+    row-gap: 10px;
+  }
+
+  .ch__title {
+    font-size: 1.65rem;
+  }
+
+  .ch__username,
+  .ch__bio {
+    font-size: 1rem;
+  }
+
+  .ch__stats {
+    font-size: 0.9rem;
+  }
+}
+
+/* =========================================================
+   LG / TABLET LANDSCAPE
+========================================================= */
+
+@media (min-width: 768px) {
+  .ch {
+    --banner-h: 240px;
+    --avatar-size: 128px;
+    --inner-pad-x: 28px;
+    --inner-pad-y: 24px;
+    --profile-gap: 24px;
+    --action-gap: 8px;
+    --button-height: 38px;
+    --social-size: 36px;
+
+    border-radius: 28px;
+  }
+
+  .ch__title {
+    font-size: 2.25rem;
+  }
+
+  .ch__verified {
+    width: 22px;
+    height: 22px;
+  }
+
+  .ch__stats {
+    font-size: 1rem;
+  }
+
+  .ch__card {
+    flex-basis: calc((100% - 16px) / 2);
+  }
+
+  .ch__next {
+    display: grid;
+  }
+}
+
+/* =========================================================
+   XL — DESKTOP
+========================================================= */
+
+@media (min-width: 1280px) {
+  .ch {
+    --banner-h: 260px;
+    --avatar-size: 150px;
+    --inner-pad-x: 40px;
+    --inner-pad-y: 28px;
+  }
+
+  .ch__banner {
+    width: 70%;
+  }
+
+  .ch__title {
+    font-size: 2.75rem;
+  }
+
+  .ch__username,
+  .ch__bio {
+    font-size: 1.1rem;
+  }
+
+  .ch__stats {
+    font-size: 1rem;
+  }
+
+  .ch__verified {
+    width: 26px;
+    height: 26px;
+  }
+
+  .ch__card {
+    flex-basis: calc((100% - 32px) / 3);
+  }
+}
+
+/* =========================================================
+   XXL — LARGE MONITORS
+========================================================= */
+
+@media (min-width: 1920px) {
+  .ch {
+    --avatar-size: 160px;
+    --inner-pad-x: 48px;
+    --inner-pad-y: 32px;
+    max-width: 100%;
+  }
+
+  .ch__title {
+    font-size: 3rem;
+  }
+
+  .ch__username,
+  .ch__bio {
+    font-size: 1.2rem;
+  }
+
+  .ch__stats {
+    font-size: 1.05rem;
+  }
+
+  .ch__actions > .ch__btn {
+    font-size: 1rem;
+  }
+
+  .ch__card {
+    flex-basis: calc((100% - 48px) / 4);
+  }
+}
+
+/* =========================================================
+   REDUCED MOTION
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .ch__rail {
+    scroll-behavior: auto;
+  }
+
+  .ch__btn {
+    transition: none;
+  }
+}
