@@ -256,7 +256,8 @@ export const useGetPostById = (postId?: string) =>
 export const useGetPostComments = (
   postId?: string,
   sort: CommentSort = "first",
-  userId?: string
+  userId?: string,
+  enabled = true
 ) =>
   useInfiniteQuery({
     queryKey: [QUERY_KEYS.GET_POST_COMMENTS, postId ?? "", sort, userId ?? ""],
@@ -264,7 +265,7 @@ export const useGetPostComments = (
       getPostComments(postId as string, sort, userId, pageParam),
     initialPageParam: null as string | null,
     getNextPageParam: (lastPage) => lastPage?.nextCursor ?? undefined,
-    enabled: !!postId,
+    enabled: !!postId && enabled,
     staleTime: ONE_MINUTE,
   });
 
