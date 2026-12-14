@@ -10,10 +10,16 @@ Appwrite already indexes `$id`, `$createdAt`, `$updatedAt` automatically, so non
 | `idx_creator_created` | key | `creator`, `$createdAt` | ASC, DESC | api.ts `useGetUserPosts`, `getUserAnalytics` (equal creator + orderDesc $createdAt) |
 | `idx_trending` | key | `trendingScore` | DESC | `getExplorePosts` mode=trending |
 | `idx_top` | key | `topScore` | DESC | `getExplorePosts` mode=top |
-| `idx_likes_count` | key | `likesCount` | DESC | `getAdminAnalytics` top 10 |
+| `idx_likes_count` | key | `likesCount` | DESC | Home sort, `getAdminAnalytics` top 10 |
+| `idx_repost_count` | key | `repostCount` | DESC | Home "Most reused" sort |
+| `idx_aura_created` | key | `aura`, `$createdAt` | ASC, DESC | Home/Explore Aura filter + Latest |
+| `idx_aura_trending` | key | `aura`, `trendingScore` | ASC, DESC | Home/Explore Aura filter + Trending |
+| `idx_aura_top` | key | `aura`, `topScore` | ASC, DESC | Home Aura filter + Recommended / Explore Top |
+| `idx_aura_likes` | key | `aura`, `likesCount` | ASC, DESC | Home Aura filter + Most liked |
+| `idx_aura_reposts` | key | `aura`, `repostCount` | ASC, DESC | Home Aura filter + Most reused |
 | `ft_caption` | fulltext | `caption` | - | `searchPosts` (Query.search) - REQUIRED or search errors |
 
-Home feed orders by `$createdAt` (built-in index).
+Home feed orders by `$createdAt` (built-in index). Aura-filtered sort queries need the matching composite indexes above. Posts must have an indexed string `aura` attribute; older posts with an empty Aura are excluded when a specific Aura is selected.
 
 ## likes
 | Key | Type | Attributes | Used by |
