@@ -12,14 +12,27 @@ Appwrite already indexes `$id`, `$createdAt`, `$updatedAt` automatically, so non
 | `idx_top` | key | `topScore` | DESC | `getExplorePosts` mode=top |
 | `idx_likes_count` | key | `likesCount` | DESC | Home sort, `getAdminAnalytics` top 10 |
 | `idx_repost_count` | key | `repostCount` | DESC | Home "Most reused" sort |
+| `idx_comments_count` | key | `commentsCount` | DESC | Home "Most commented" sort |
 | `idx_aura_created` | key | `aura`, `$createdAt` | ASC, DESC | Home/Explore Aura filter + Latest |
 | `idx_aura_trending` | key | `aura`, `trendingScore` | ASC, DESC | Home/Explore Aura filter + Trending |
 | `idx_aura_top` | key | `aura`, `topScore` | ASC, DESC | Home Aura filter + Recommended / Explore Top |
 | `idx_aura_likes` | key | `aura`, `likesCount` | ASC, DESC | Home Aura filter + Most liked |
 | `idx_aura_reposts` | key | `aura`, `repostCount` | ASC, DESC | Home Aura filter + Most reused |
+| `idx_aura_comments` | key | `aura`, `commentsCount` | ASC, DESC | Home Aura filter + Most commented |
 | `ft_caption` | fulltext | `caption` | - | `searchPosts` (Query.search) - REQUIRED or search errors |
 
 Home feed orders by `$createdAt` (built-in index). Aura-filtered sort queries need the matching composite indexes above. Posts must have an indexed string `aura` attribute; older posts with an empty Aura are excluded when a specific Aura is selected.
+
+## comments
+Attributes: `postId` string, `userId` string, `username` string, `imageUrl` string, `text` string.
+
+Enable Document security. Leave collection-level read/update/delete disabled; allow collection-level create to authenticated users. The client gives each comment public read permission and update/delete permission only to its author. This assumes comments are enabled only for public posts; private-post comment access needs server-side enforcement before those posts are supported.
+
+| Key | Type | Attributes | Order | Used by |
+|---|---|---|---|---|
+| `idx_post_created` | key | `postId`, `$createdAt` | ASC, DESC | `getPostComments` |
+
+Add `commentsCount` as an integer attribute with default 0 to `posts`. Create the `comments` collection before enabling the UI.
 
 ## likes
 | Key | Type | Attributes | Used by |
