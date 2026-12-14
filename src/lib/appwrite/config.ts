@@ -24,6 +24,8 @@ export const appwriteConfig =  {
     import.meta.env.VITE_APPWRITE_STATS_COLLECTION_ID ?? "platform_stats",
   commentsCollectionId:
     import.meta.env.VITE_APPWRITE_COMMENTS_COLLECTION_ID ?? "comments",
+  commentReactionsCollectionId:
+    import.meta.env.VITE_APPWRITE_COMMENT_REACTIONS_COLLECTION_ID ?? "comment_reactions",
 }
 
 export const client = new Client();
