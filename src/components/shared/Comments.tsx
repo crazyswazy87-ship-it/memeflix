@@ -142,7 +142,7 @@ const Comments = ({ postId, isOpen }: CommentsProps) => {
   const [text, setText] = useState("");
   const [replyTo, setReplyTo] = useState<PostComment | null>(null);
   const { data, isPending, isError, fetchNextPage, hasNextPage, isFetchingNextPage } =
-    useGetPostComments(postId, sort, user.profileId);
+    useGetPostComments(postId, sort, user.profileId, isOpen);
   const { mutateAsync: createComment, isPending: isSubmitting } =
     useCreatePostComment();
   const { mutate: react, isPending: isReacting } = useReactToComment();
