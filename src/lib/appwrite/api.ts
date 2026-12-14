@@ -834,12 +834,33 @@ export async function deleteFile(fileId: string) {
 
 export const HOME_PAGE_SIZE = 10;
 
-/** Cursor-paginated Home feed: 10 posts per request, newest first. */
+export type HomeFeedSort =
+  | "recommended"
+  | "latest"
+  | "trending"
+  | "mostLiked"
+  | "mostReused";
+
+/** Cursor-paginated Home feed. Every sort uses the matching indexed counter/score. */
 export async function getRecentPosts({
   pageParam,
-}: { pageParam?: string | null } = {}) {
+  sort = "latest",
+  aura,
+}: {
+  pageParam?: string | null;
+  sort?: HomeFeedSort;
+  aura?: string;
+} = {}) {
+  const orderBy: Record<HomeFeedSort, string> = {
+    recommended: "topScore",
+    latest: "$createdAt",
+    trending: "trendingScore",
+    mostLiked: "likesCount",
+    mostReused: "repostCount",
+  };
   const queries = [
-    Query.orderDesc("$createdAt"),
+    ...(aura ? [Query.equal("aura", aura)] : []),
+    Query.orderDesc(orderBy[sort]),
     Query.limit(HOME_PAGE_SIZE),
     Query.select(POST_SELECT),
   ];
@@ -1289,14 +1310,14 @@ export async function deletePost(postId: string, imageId: string) {
 }
 
 // ============================== GET POSTS
-export async function searchPosts(searchTerm: string) {
+export async function searchPosts(searchTerm: string, aura?: string) {
   const posts = await databases.listDocuments(
     appwriteConfig.databaseId,
     appwriteConfig.postCollectionId,
     [
       Query.search("caption", searchTerm),
+      ...(aura ? [Query.equal("aura", aura)] : []),
       Query.limit(20),
-      // creator comes back in the SAME response - no more 1 request per result
       Query.select(POST_SELECT),
     ]
   );
@@ -1438,6 +1459,7 @@ export async function getUserAnalytics(userId: string) {
 type GetExplorePostsProps = {
   pageParam?: string | null;
   mode?: "top" | "trending";
+  aura?: string;
 };
 
 
@@ -1521,8 +1543,10 @@ export const EXPLORE_PAGE_SIZE = 10;
 export const getExplorePosts = async ({
   pageParam,
   mode = "top",
+  aura,
 }: GetExplorePostsProps) => {
   const queries: string[] = [
+    ...(aura ? [Query.equal("aura", aura)] : []),
     Query.limit(EXPLORE_PAGE_SIZE),
     Query.select(POST_SELECT),
     Query.orderDesc(mode === "trending" ? "trendingScore" : "topScore"),
