@@ -1218,8 +1218,7 @@ export async function getPostComments(
     appwriteConfig.commentsCollectionId,
     [
       Query.equal("postId", postId),
-      Query.orderDesc(orderAttribute).toString(),
-      ...(descending ? [] : [Query.orderAsc(orderAttribute)]),
+      descending ? Query.orderDesc(orderAttribute) : Query.orderAsc(orderAttribute),
       Query.limit(100),
       Query.select([
         "$id", "postId", "parentId", "userId", "username", "imageUrl", "text",
