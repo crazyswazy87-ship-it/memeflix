@@ -8,24 +8,26 @@ import { SkeletonCard } from "@/components/shared/SkeletonCard";
 import useDebounce from "@/hooks/useDebounce";
 import { useGetExplorePosts, useSearchPosts } from "@/lib/react-query/queriesAndMutations";
 import { useState } from "react";
+import { AURA_OPTIONS } from "@/constants/auras";
 
 import kakamega from "../../../public/assetss/icons/search-status-svgrepo-com (1).svg"
 
 const Explore = () => {
 
 const [mode, setMode] = useState<"top" | "trending">("trending");
+const [aura, setAura] = useState("");
 
 const {
   data: posts,
   fetchNextPage,
   hasNextPage,
   isFetchingNextPage,
-} = useGetExplorePosts(mode);
+} = useGetExplorePosts(mode, aura || undefined);
   const [searchValue, setSearchValue] = useState("");
   const debounceValue = useDebounce(searchValue, 600);
 
   const { data: searchedPosts, isFetching: isSearchFetching } =
-    useSearchPosts(debounceValue);
+    useSearchPosts(debounceValue, aura || undefined);
 
 
 
@@ -54,6 +56,20 @@ const {
           alt="search"
           className="search-topper"
         />
+
+        <label className="sr-only" htmlFor="explore-aura">Filter by Aura</label>
+        <select
+          id="explore-aura"
+          aria-label="Filter by Aura"
+          className="rounded-xl border border-dark-4 bg-dark-3 px-3 py-2 text-sm text-white"
+          value={aura}
+          onChange={(event) => setAura(event.target.value)}
+        >
+          <option value="">All Auras</option>
+          {AURA_OPTIONS.map((item) => (
+            <option key={item} value={item}>{item}</option>
+          ))}
+        </select>
 
         <div className="right-filter">
             <SimpleTooltip text="Trending">
