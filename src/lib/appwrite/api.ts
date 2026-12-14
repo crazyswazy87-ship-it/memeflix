@@ -1148,7 +1148,8 @@ export async function getSavedPosts(userId: string) {
     [
       Query.equal("user", userId),
       Query.orderDesc("$createdAt"),
-      Query.limit(100),
+      Query.limit(50),
+      ...(pageParam ? [Query.cursorAfter(pageParam)] : []),
       Query.select([
         "*",
         "post.*",
@@ -1209,7 +1210,8 @@ export type CommentSort = "first" | "topLiked" | "newest" | "oldest";
 export async function getPostComments(
   postId: string,
   sort: CommentSort = "first",
-  userId?: string
+  userId?: string,
+  pageParam?: string | null
 ) {
   const orderAttribute = sort === "topLiked" ? "reactionsCount" : "$createdAt";
   const descending = sort === "newest" || sort === "topLiked";
@@ -1228,7 +1230,13 @@ export async function getPostComments(
     ]
   );
 
-  if (!userId || response.documents.length === 0) return response;
+  const result = {
+    ...response,
+    nextCursor: response.documents.length === 50
+      ? response.documents[response.documents.length - 1].$id
+      : null,
+  };
+  if (!userId || response.documents.length === 0) return result;
 
   const reactionRecords = await databases.listDocuments(
     appwriteConfig.databaseId,
@@ -1245,7 +1253,7 @@ export async function getPostComments(
   );
 
   return {
-    ...response,
+    ...result,
     documents: response.documents.map((comment: any) => ({
       ...comment,
       myReaction: (byComment.get(comment.$id) as CommentReaction | undefined) ?? null,
