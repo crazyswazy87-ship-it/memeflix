@@ -1171,28 +1171,87 @@ export async function getPostById(postId: string) {
 
 
 
+export type CommentReaction =
+  | "helpful"
+  | "funny"
+  | "educational"
+  | "darkHumour"
+  | "dadJokes";
+
+const COMMENT_REACTION_FIELDS: Record<CommentReaction, string> = {
+  helpful: "helpfulCount",
+  funny: "funnyCount",
+  educational: "educationalCount",
+  darkHumour: "darkHumourCount",
+  dadJokes: "dadJokesCount",
+};
+
 export type PostComment = {
   $id: string;
   postId: string;
+  parentId?: string;
   userId: string;
   username: string;
   imageUrl?: string;
   text: string;
+  helpfulCount?: number;
+  funnyCount?: number;
+  educationalCount?: number;
+  darkHumourCount?: number;
+  dadJokesCount?: number;
+  reactionsCount?: number;
+  myReaction?: CommentReaction | null;
   $createdAt: string;
 };
 
-export async function getPostComments(postId: string) {
+export type CommentSort = "first" | "topLiked" | "newest" | "oldest";
+
+export async function getPostComments(
+  postId: string,
+  sort: CommentSort = "first",
+  userId?: string
+) {
+  const orderAttribute = sort === "topLiked" ? "reactionsCount" : "$createdAt";
+  const descending = sort === "newest" || sort === "topLiked";
   const response = await databases.listDocuments(
     appwriteConfig.databaseId,
     appwriteConfig.commentsCollectionId,
     [
       Query.equal("postId", postId),
-      Query.orderAsc("$createdAt"),
+      Query.orderDesc(orderAttribute).toString(),
+      ...(descending ? [] : [Query.orderAsc(orderAttribute)]),
       Query.limit(100),
-      Query.select(["$id", "postId", "userId", "username", "imageUrl", "text", "$createdAt"]),
+      Query.select([
+        "$id", "postId", "parentId", "userId", "username", "imageUrl", "text",
+        "helpfulCount", "funnyCount", "educationalCount", "darkHumourCount",
+        "dadJokesCount", "reactionsCount", "$createdAt",
+      ]),
     ]
   );
-  return response;
+
+  if (!userId || response.documents.length === 0) return response;
+
+  const reactionRecords = await databases.listDocuments(
+    appwriteConfig.databaseId,
+    appwriteConfig.commentReactionsCollectionId,
+    [
+      Query.equal("userId", userId),
+      Query.equal("commentId", response.documents.map((comment) => comment.$id)),
+      Query.limit(response.documents.length),
+      Query.select(["commentId", "reaction"]),
+    ]
+  );
+  const byComment = new Map(
+    reactionRecords.documents.map((item: any) => [item.commentId, item.reaction])
+  );
+
+  return {
+    ...response,
+    documents: response.documents.map((comment: any) => ({
+      ...comment,
+      myReaction: (byComment.get(comment.$id) as CommentReaction | undefined) ?? null,
+    })),
+  };
 }
 
 export async function createPostComment({
@@ -1201,12 +1260,14 @@ export async function createPostComment({
   username,
   imageUrl,
   text,
+  parentId,
 }: {
   postId: string;
   userId: string;
   username: string;
   imageUrl?: string;
   text: string;
+  parentId?: string;
 }) {
   const cleanText = text.trim();
   if (!postId || !userId || !cleanText) throw new Error("A post and comment are required");
@@ -1222,11 +1283,35 @@ export async function createPostComment({
     throw new Error("Comments are currently available on public posts only");
   }
 
+  let parent: any = null;
+  if (parentId) {
+    parent = await databases.getDocument(
+      appwriteConfig.databaseId,
+      appwriteConfig.commentsCollectionId,
+      parentId,
+      [Query.select(["$id", "postId", "userId"])]
+    );
+    if (parent.postId !== postId) throw new Error("Reply must belong to this post");
+  }
+
   const comment = await databases.createDocument(
     appwriteConfig.databaseId,
     appwriteConfig.commentsCollectionId,
     ID.unique(),
-    { postId, userId, username, imageUrl: imageUrl ?? "", text: cleanText },
+    {
+      postId,
+      parentId: parentId ?? "",
+      userId,
+      username,
+      imageUrl: imageUrl ?? "",
+      text: cleanText,
+      helpfulCount: 0,
+      funnyCount: 0,
+      educationalCount: 0,
+      darkHumourCount: 0,
+      dadJokesCount: 0,
+      reactionsCount: 0,
+    },
     [
       Permission.read(Role.any()),
       Permission.update(Role.user(userId)),
@@ -1234,20 +1319,14 @@ export async function createPostComment({
     ]
   );
 
-  try {
-    const creatorId = idOf(post.creator);
-    if (creatorId) {
-      void createNotification({
-        type: "comment",
-        receiver: creatorId,
-        sender: userId,
-        postId,
-        eventId: comment.$id,
-      });
-    }
-  } catch (error) {
-    console.error("COMMENT NOTIFICATION ERROR:", error);
-  }
+  const receiver = parent?.userId ?? idOf(post.creator);
+  void createNotification({
+    type: parent ? "comment_reply" : "comment",
+    receiver: receiver ?? "",
+    sender: userId,
+    postId,
+    eventId: comment.$id,
+  });
 
   try {
     await bumpCounter(appwriteConfig.postCollectionId, postId, "commentsCount", 1);
@@ -1256,6 +1335,81 @@ export async function createPostComment({
   }
 
   return comment;
+}
+
+export async function reactToComment({
+  commentId,
+  userId,
+  reaction,
+}: {
+  commentId: string;
+  userId: string;
+  reaction: CommentReaction;
+}) {
+  const field = COMMENT_REACTION_FIELDS[reaction];
+  const existing = await databases.listDocuments(
+    appwriteConfig.databaseId,
+    appwriteConfig.commentReactionsCollectionId,
+    [
+      Query.equal("commentId", commentId),
+      Query.equal("userId", userId),
+      Query.limit(1),
+    ]
+  );
+  const current = existing.documents[0] as any;
+
+  if (current?.reaction === reaction) {
+    await databases.deleteDocument(
+      appwriteConfig.databaseId,
+      appwriteConfig.commentReactionsCollectionId,
+      current.$id
+    );
+    await bumpCounter(appwriteConfig.commentsCollectionId, commentId, field, -1);
+    await bumpCounter(appwriteConfig.commentsCollectionId, commentId, "reactionsCount", -1);
+    return null;
+  }
+
+  if (current) {
+    const previousField = COMMENT_REACTION_FIELDS[current.reaction as CommentReaction];
+    if (previousField) {
+      await bumpCounter(appwriteConfig.commentsCollectionId, commentId, previousField, -1);
+    }
+    await databases.updateDocument(
+      appwriteConfig.databaseId,
+      appwriteConfig.commentReactionsCollectionId,
+      current.$id,
+      { reaction }
+    );
+  } else {
+    await databases.createDocument(
+      appwriteConfig.databaseId,
+      appwriteConfig.commentReactionsCollectionId,
+      stableId("cr", [commentId, userId]),
+      { commentId, userId, reaction },
+      [
+        Permission.read(Role.user(userId)),
+        Permission.update(Role.user(userId)),
+        Permission.delete(Role.user(userId)),
+      ]
+    );
+    await bumpCounter(appwriteConfig.commentsCollectionId, commentId, "reactionsCount", 1);
+  }
+
+  await bumpCounter(appwriteConfig.commentsCollectionId, commentId, field, 1);
+  const comment = await databases.getDocument(
+    appwriteConfig.databaseId,
+    appwriteConfig.commentsCollectionId,
+    commentId,
+    [Query.select(["$id", "postId", "userId"])]
+  );
+  void createNotification({
+    type: "comment_reaction",
+    receiver: comment.userId,
+    sender: userId,
+    postId: comment.postId,
+    eventId: stableId("reaction", [commentId, userId, reaction]),
+  });
+  return reaction;
 }
 export async function updatePost(post: IUpdatePost) {
   let newUploadedFileId: string | undefined;
@@ -1668,7 +1822,7 @@ export async function createNotification({
   emoji,
   eventId,
 }: {
-  type: "like" | "save" | "repost" | "follow" | "mention" | "comment";
+  type: "like" | "save" | "repost" | "follow" | "mention" | "comment" | "comment_reply" | "comment_reaction";
   receiver: string;
   sender: string;
   postId?: string;
@@ -1685,7 +1839,7 @@ export async function createNotification({
   const documentId =
     type === "repost"
       ? ID.unique()
-      : stableId("n", [type, sender, receiver, post ?? "", ...(type === "comment" && eventId ? [eventId] : [])]);
+      : stableId("n", [type, sender, receiver, post ?? "", ...((type === "comment" || type === "comment_reply" || type === "comment_reaction") && eventId ? [eventId] : [])]);
 
   try {
     return await databases.createDocument(
