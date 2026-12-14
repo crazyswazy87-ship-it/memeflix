@@ -957,7 +957,7 @@ const PostCard = ({ post }: PostCardProps) => {
                 </DrawerHeader>
 
                 <div className="min-h-0 overflow-y-auto px-4 py-3">
-                  <Comments postId={post.$id} />
+                  <Comments postId={post.$id} isOpen={commentsOpen} />
                 </div>
               </DrawerContent>
             </Drawer>
