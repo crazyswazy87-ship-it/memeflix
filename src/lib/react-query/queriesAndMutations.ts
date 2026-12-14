@@ -33,6 +33,8 @@ import {
   getNotes,
   getNotifications,
   getPostById,
+  getPostComments,
+  createPostComment,
   getRecentPosts,
   getSavedPosts,
   getUserAnalytics,
@@ -247,6 +249,30 @@ export const useGetPostById = (postId?: string) =>
     queryFn: () => getPostById(postId as string),
     enabled: !!postId,
   });
+
+export const useGetPostComments = (postId?: string) =>
+  useQuery({
+    queryKey: [QUERY_KEYS.GET_POST_COMMENTS, postId ?? ""],
+    queryFn: () => getPostComments(postId as string),
+    enabled: !!postId,
+    staleTime: ONE_MINUTE,
+  });
+
+export const useCreatePostComment = () => {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: createPostComment,
+    onSuccess: async (comment) => {
+      await Promise.all([
+        qc.invalidateQueries({ queryKey: [QUERY_KEYS.GET_POST_COMMENTS, comment.postId] }),
+        qc.invalidateQueries({ queryKey: [QUERY_KEYS.GET_RECENT_POSTS] }),
+        qc.invalidateQueries({ queryKey: [QUERY_KEYS.GET_EXPLORE_POSTS] }),
+        qc.invalidateQueries({ queryKey: [QUERY_KEYS.GET_POST_BY_ID, comment.postId] }),
+      ]);
+    },
+    onError: () => toast.error("Couldn't post your comment. Please try again."),
+  });
+};
 
 export const useGetUserPosts = (userId?: string) =>
   useQuery({
