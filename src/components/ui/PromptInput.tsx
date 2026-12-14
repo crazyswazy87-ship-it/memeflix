@@ -2,7 +2,7 @@
 "use client";
 
 import * as React from "react";
-import { AURA_CATEGORIES } from "@/constants/auras";
+import { AURA_CATEGORIES as auraCategories } from "@/constants/auras";
 import {
   useRef,
   useState,
