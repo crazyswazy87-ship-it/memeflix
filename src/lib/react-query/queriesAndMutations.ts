@@ -35,6 +35,9 @@ import {
   getPostById,
   getPostComments,
   createPostComment,
+  reactToComment,
+  type CommentSort,
+  type CommentReaction,
   getRecentPosts,
   getSavedPosts,
   getUserAnalytics,
@@ -250,11 +253,19 @@ export const useGetPostById = (postId?: string) =>
     enabled: !!postId,
   });
 
-export const useGetPostComments = (postId?: string) =>
-  useQuery({
-    queryKey: [QUERY_KEYS.GET_POST_COMMENTS, postId ?? ""],
-    queryFn: () => getPostComments(postId as string),
-    enabled: !!postId,
+export const useGetPostComments = (
+  postId?: string,
+  sort: CommentSort = "first",
+  userId?: string,
+  enabled = true
+) =>
+  useInfiniteQuery({
+    queryKey: [QUERY_KEYS.GET_POST_COMMENTS, postId ?? "", sort, userId ?? ""],
+    queryFn: ({ pageParam }) =>
+      getPostComments(postId as string, sort, userId, pageParam),
+    initialPageParam: null as string | null,
+    getNextPageParam: (lastPage) => lastPage?.nextCursor ?? undefined,
+    enabled: !!postId && enabled,
     staleTime: ONE_MINUTE,
   });
 
@@ -271,6 +282,19 @@ export const useCreatePostComment = () => {
       ]);
     },
     onError: () => toast.error("Couldn't post your comment. Please try again."),
+  });
+};
+
+export const useReactToComment = () => {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (input: { commentId: string; userId: string; reaction: CommentReaction }) =>
+      reactToComment(input),
+    onSuccess: () => {
+      void qc.invalidateQueries({ queryKey: [QUERY_KEYS.GET_POST_COMMENTS] });
+      void qc.invalidateQueries({ queryKey: [QUERY_KEYS.GET_NOTIFICATIONS] });
+    },
+    onError: () => toast.error("Couldn't update your comment reaction."),
   });
 };
 

@@ -37,3 +37,7 @@ Nothing to enable - it is on by default. If notifications stop arriving instantl
 
 ## 7. Redis (only if you deploy `hot-feed`)
 Use a managed Redis (Upstash / Redis Cloud). Put `REDIS_URL` in the Function's variables only. Not needed at your current size; see REPORT.md section 6.
+
+
+## 8. Comments and reactions
+Create the `comments` and `comment_reactions` collections and indexes listed in `docs/INDEXES.md`. Add `commentsCount` to posts and the reaction counter fields to comments as integer attributes with default 0. Enable Document security; comment read access is public per document, and reaction records are private to their author. The app currently rejects comments on non-public posts, but strict enforcement against direct API writes requires a server-side validation function.

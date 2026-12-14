@@ -167,6 +167,10 @@ const Notifications = () => {
                     </>
                   )}
 
+                  {n.type === "comment" && <>commented on your meme</>}
+                  {n.type === "comment_reply" && <>replied to your comment</>}
+                  {n.type === "comment_reaction" && <>reacted to your comment</>}
+
                   {n.type === "mention" && (
                     <>
                       mentioned you on a note{" "}
