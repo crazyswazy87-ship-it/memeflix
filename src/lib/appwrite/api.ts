@@ -834,12 +834,35 @@ export async function deleteFile(fileId: string) {
 
 export const HOME_PAGE_SIZE = 10;
 
-/** Cursor-paginated Home feed: 10 posts per request, newest first. */
+export type HomeFeedSort =
+  | "recommended"
+  | "latest"
+  | "trending"
+  | "mostLiked"
+  | "mostReused"
+  | "mostCommented";
+
+/** Cursor-paginated Home feed. Every sort uses the matching indexed counter/score. */
 export async function getRecentPosts({
   pageParam,
-}: { pageParam?: string | null } = {}) {
+  sort = "latest",
+  aura,
+}: {
+  pageParam?: string | null;
+  sort?: HomeFeedSort;
+  aura?: string;
+} = {}) {
+  const orderBy: Record<HomeFeedSort, string> = {
+    recommended: "topScore",
+    latest: "$createdAt",
+    trending: "trendingScore",
+    mostLiked: "likesCount",
+    mostReused: "repostCount",
+    mostCommented: "commentsCount",
+  };
   const queries = [
-    Query.orderDesc("$createdAt"),
+    ...(aura ? [Query.equal("aura", aura)] : []),
+    Query.orderDesc(orderBy[sort]),
     Query.limit(HOME_PAGE_SIZE),
     Query.select(POST_SELECT),
   ];
@@ -1147,6 +1170,93 @@ export async function getPostById(postId: string) {
 }
 
 
+
+export type PostComment = {
+  $id: string;
+  postId: string;
+  userId: string;
+  username: string;
+  imageUrl?: string;
+  text: string;
+  $createdAt: string;
+};
+
+export async function getPostComments(postId: string) {
+  const response = await databases.listDocuments(
+    appwriteConfig.databaseId,
+    appwriteConfig.commentsCollectionId,
+    [
+      Query.equal("postId", postId),
+      Query.orderAsc("$createdAt"),
+      Query.limit(100),
+      Query.select(["$id", "postId", "userId", "username", "imageUrl", "text", "$createdAt"]),
+    ]
+  );
+  return response;
+}
+
+export async function createPostComment({
+  postId,
+  userId,
+  username,
+  imageUrl,
+  text,
+}: {
+  postId: string;
+  userId: string;
+  username: string;
+  imageUrl?: string;
+  text: string;
+}) {
+  const cleanText = text.trim();
+  if (!postId || !userId || !cleanText) throw new Error("A post and comment are required");
+  if (cleanText.length > 2000) throw new Error("Comments must be 2,000 characters or fewer");
+
+  const post = await databases.getDocument(
+    appwriteConfig.databaseId,
+    appwriteConfig.postCollectionId,
+    postId,
+    [Query.select(["$id", "creator.$id", "visibility"])]
+  );
+  if (post.visibility && post.visibility !== "Everyone") {
+    throw new Error("Comments are currently available on public posts only");
+  }
+
+  const comment = await databases.createDocument(
+    appwriteConfig.databaseId,
+    appwriteConfig.commentsCollectionId,
+    ID.unique(),
+    { postId, userId, username, imageUrl: imageUrl ?? "", text: cleanText },
+    [
+      Permission.read(Role.any()),
+      Permission.update(Role.user(userId)),
+      Permission.delete(Role.user(userId)),
+    ]
+  );
+
+  try {
+    const creatorId = idOf(post.creator);
+    if (creatorId) {
+      void createNotification({
+        type: "comment",
+        receiver: creatorId,
+        sender: userId,
+        postId,
+        eventId: comment.$id,
+      });
+    }
+  } catch (error) {
+    console.error("COMMENT NOTIFICATION ERROR:", error);
+  }
+
+  try {
+    await bumpCounter(appwriteConfig.postCollectionId, postId, "commentsCount", 1);
+  } catch (error) {
+    console.error("COMMENT COUNT ERROR:", error);
+  }
+
+  return comment;
+}
 export async function updatePost(post: IUpdatePost) {
   let newUploadedFileId: string | undefined;
 
@@ -1289,14 +1399,14 @@ export async function deletePost(postId: string, imageId: string) {
 }
 
 // ============================== GET POSTS
-export async function searchPosts(searchTerm: string) {
+export async function searchPosts(searchTerm: string, aura?: string) {
   const posts = await databases.listDocuments(
     appwriteConfig.databaseId,
     appwriteConfig.postCollectionId,
     [
       Query.search("caption", searchTerm),
+      ...(aura ? [Query.equal("aura", aura)] : []),
       Query.limit(20),
-      // creator comes back in the SAME response - no more 1 request per result
       Query.select(POST_SELECT),
     ]
   );
@@ -1438,6 +1548,7 @@ export async function getUserAnalytics(userId: string) {
 type GetExplorePostsProps = {
   pageParam?: string | null;
   mode?: "top" | "trending";
+  aura?: string;
 };
 
 
@@ -1521,8 +1632,10 @@ export const EXPLORE_PAGE_SIZE = 10;
 export const getExplorePosts = async ({
   pageParam,
   mode = "top",
+  aura,
 }: GetExplorePostsProps) => {
   const queries: string[] = [
+    ...(aura ? [Query.equal("aura", aura)] : []),
     Query.limit(EXPLORE_PAGE_SIZE),
     Query.select(POST_SELECT),
     Query.orderDesc(mode === "trending" ? "trendingScore" : "topScore"),
@@ -1553,12 +1666,14 @@ export async function createNotification({
   sender,
   postId,
   emoji,
+  eventId,
 }: {
-  type: "like" | "save" | "repost" | "follow" | "mention";
+  type: "like" | "save" | "repost" | "follow" | "mention" | "comment";
   receiver: string;
   sender: string;
   postId?: string;
   emoji?: string;
+  eventId?: string;
 }) {
   // prevent self notification / missing receiver
   if (!receiver || receiver === sender) return null;
@@ -1570,7 +1685,7 @@ export async function createNotification({
   const documentId =
     type === "repost"
       ? ID.unique()
-      : stableId("n", [type, sender, receiver, post ?? ""]);
+      : stableId("n", [type, sender, receiver, post ?? "", ...(type === "comment" && eventId ? [eventId] : [])]);
 
   try {
     return await databases.createDocument(

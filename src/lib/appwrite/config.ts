@@ -22,6 +22,8 @@ export const appwriteConfig =  {
   // Single-document collection written by the platform-stats Function (admin dashboard).
   statsCollectionId:
     import.meta.env.VITE_APPWRITE_STATS_COLLECTION_ID ?? "platform_stats",
+  commentsCollectionId:
+    import.meta.env.VITE_APPWRITE_COMMENTS_COLLECTION_ID ?? "comments",
 }
 
 export const client = new Client();

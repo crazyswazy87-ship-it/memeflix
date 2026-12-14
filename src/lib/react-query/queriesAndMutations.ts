@@ -33,6 +33,8 @@ import {
   getNotes,
   getNotifications,
   getPostById,
+  getPostComments,
+  createPostComment,
   getRecentPosts,
   getSavedPosts,
   getUserAnalytics,
@@ -53,6 +55,7 @@ import {
   verifyEmailOTP,
   POST_SELECT,
   type MyPostState,
+  type HomeFeedSort,
   getUserById,
   getUserFromDB,
 } from "../appwrite/api";
@@ -214,20 +217,26 @@ export const useGetUserProfileByAccountId = (accountId?: string) =>
 ========================================================= */
 
 /** Home feed: 10 posts per page, cursor based. Cached/persisted -> instant paint. */
-export const useGetRecentPosts = () =>
+export const useGetRecentPosts = (
+  sort: HomeFeedSort = "latest",
+  aura?: string
+) =>
   useInfiniteQuery({
-    queryKey: [QUERY_KEYS.GET_RECENT_POSTS],
-    queryFn: ({ pageParam }) => getRecentPosts({ pageParam }),
+    queryKey: [QUERY_KEYS.GET_RECENT_POSTS, sort, aura ?? ""],
+    queryFn: ({ pageParam }) => getRecentPosts({ pageParam, sort, aura }),
     initialPageParam: null as string | null,
     getNextPageParam: (lastPage) => lastPage?.nextCursor ?? undefined,
     staleTime: ONE_MINUTE,
   });
 
 /** Explore: "top" / "trending", 10 per page. Switching tabs keeps the old grid on screen. */
-export const useGetExplorePosts = (mode: "top" | "trending" = "top") =>
+export const useGetExplorePosts = (
+  mode: "top" | "trending" = "top",
+  aura?: string
+) =>
   useInfiniteQuery({
-    queryKey: [QUERY_KEYS.GET_EXPLORE_POSTS, mode],
-    queryFn: ({ pageParam }) => getExplorePosts({ pageParam, mode }),
+    queryKey: [QUERY_KEYS.GET_EXPLORE_POSTS, mode, aura ?? ""],
+    queryFn: ({ pageParam }) => getExplorePosts({ pageParam, mode, aura }),
     initialPageParam: null as string | null,
     getNextPageParam: (lastPage) => lastPage?.nextCursor ?? undefined,
     staleTime: 2 * ONE_MINUTE,
@@ -240,6 +249,30 @@ export const useGetPostById = (postId?: string) =>
     queryFn: () => getPostById(postId as string),
     enabled: !!postId,
   });
+
+export const useGetPostComments = (postId?: string) =>
+  useQuery({
+    queryKey: [QUERY_KEYS.GET_POST_COMMENTS, postId ?? ""],
+    queryFn: () => getPostComments(postId as string),
+    enabled: !!postId,
+    staleTime: ONE_MINUTE,
+  });
+
+export const useCreatePostComment = () => {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: createPostComment,
+    onSuccess: async (comment) => {
+      await Promise.all([
+        qc.invalidateQueries({ queryKey: [QUERY_KEYS.GET_POST_COMMENTS, comment.postId] }),
+        qc.invalidateQueries({ queryKey: [QUERY_KEYS.GET_RECENT_POSTS] }),
+        qc.invalidateQueries({ queryKey: [QUERY_KEYS.GET_EXPLORE_POSTS] }),
+        qc.invalidateQueries({ queryKey: [QUERY_KEYS.GET_POST_BY_ID, comment.postId] }),
+      ]);
+    },
+    onError: () => toast.error("Couldn't post your comment. Please try again."),
+  });
+};
 
 export const useGetUserPosts = (userId?: string) =>
   useQuery({
@@ -260,10 +293,10 @@ export const useGetUserPosts = (userId?: string) =>
     enabled: !!userId,
   });
 
-export const useSearchPosts = (searchTerm: string) =>
+export const useSearchPosts = (searchTerm: string, aura?: string) =>
   useQuery({
-    queryKey: [QUERY_KEYS.SEARCH_POSTS, searchTerm],
-    queryFn: () => searchPosts(searchTerm),
+    queryKey: [QUERY_KEYS.SEARCH_POSTS, searchTerm, aura ?? ""],
+    queryFn: () => searchPosts(searchTerm, aura),
     enabled: !!searchTerm,
     staleTime: 5 * ONE_MINUTE,
     placeholderData: keepPreviousData,
