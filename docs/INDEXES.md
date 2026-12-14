@@ -98,5 +98,5 @@ Attributes: `totalLikes` int, `totalSaves` int, `totalReposts` int, `updatedAt` 
 ### Before adding a UNIQUE index
 Existing duplicates make index creation fail. Check first, remove duplicates, then create.
 
-### Do NOT create
-`comments` - `components/shared/Comments.tsx` is an 8-line placeholder and no code queries a comments collection, so there is nothing to index yet. Add indexes when comments are built (`post` + `$createdAt DESC`).
+### Before adding a UNIQUE index
+Existing duplicates make index creation fail. Check first, remove duplicates, then create.
