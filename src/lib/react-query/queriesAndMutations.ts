@@ -258,9 +258,12 @@ export const useGetPostComments = (
   sort: CommentSort = "first",
   userId?: string
 ) =>
-  useQuery({
+  useInfiniteQuery({
     queryKey: [QUERY_KEYS.GET_POST_COMMENTS, postId ?? "", sort, userId ?? ""],
-    queryFn: () => getPostComments(postId as string, sort, userId),
+    queryFn: ({ pageParam }) =>
+      getPostComments(postId as string, sort, userId, pageParam),
+    initialPageParam: null as string | null,
+    getNextPageParam: (lastPage) => lastPage?.nextCursor ?? undefined,
     enabled: !!postId,
     staleTime: ONE_MINUTE,
   });
@@ -286,7 +289,7 @@ export const useReactToComment = () => {
   return useMutation({
     mutationFn: (input: { commentId: string; userId: string; reaction: CommentReaction }) =>
       reactToComment(input),
-    onSuccess: (_result, input) => {
+    onSuccess: () => {
       void qc.invalidateQueries({ queryKey: [QUERY_KEYS.GET_POST_COMMENTS] });
       void qc.invalidateQueries({ queryKey: [QUERY_KEYS.GET_NOTIFICATIONS] });
     },
