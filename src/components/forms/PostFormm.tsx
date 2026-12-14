@@ -5,6 +5,7 @@ import {Form,FormControl,FormItem,FormMessage,FormField} from "@/components/ui/f
 import { useNavigate } from "react-router-dom";
 
 import { PostValidation } from "@/lib/validation";
+import { AURA_CATEGORIES as auraCategories } from "@/constants/auras";
 import { Textarea } from "../ui/textarea";
 import FileUploader from "../shared/FileUploader";
 import { useCreatePost, useUpdatePost } from "@/lib/react-query/queriesAndMutations";
@@ -45,55 +46,6 @@ type PostFormProps = {
   post?: Post;
   action: "Publish" | "Update";
 };
-
-const auraCategories = {
-  "🌍 Kenyan Culture": [
-    "Kanairo Aura",
-    "Sheng Aura",
-    "Nganya Aura",
-    "Campus Aura",
-    "Mjengo Aura",
-    "Street Aura",
-    "Hustler Aura",
-  ],
-
-  "📈 Aura Status ": [
-    "Aura Lost",
-    "Aura Farming",
-    "-1000 Aura",
-    "+1000 Aura",
-    "Rising Aura",
-    "Legendary Aura",
-    "Infinite Aura",
-  ],
-
-  "😈 Personality ": [
-    "Villian Aura",
-    "Delulu Aura",
-    "Broke Aura",
-    "Savage Aura",
-    "Toxic Aura",
-    "Lucky Aura",
-    "Genius Aura",
-    "Overthinker Aura",
-    "Batman Aura",
-  ],
-
-  "🌐 Social Media": [
-    "Viral Aura",
-    "Fyp Aura",
-    "Comment-sec Aura",
-    "DM Aura",
-    "Screenshot Aura",
-  ],
-
-  "🌌 Vibes": [
-    "Midnight Aura",
-  ],
-};
-
-
-
 
 const PostFormm = ({post, action}: PostFormProps) => {
   const [selectedAura, setSelectedAura] = useState("");
