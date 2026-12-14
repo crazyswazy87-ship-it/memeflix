@@ -24,15 +24,29 @@ Appwrite already indexes `$id`, `$createdAt`, `$updatedAt` automatically, so non
 Home feed orders by `$createdAt` (built-in index). Aura-filtered sort queries need the matching composite indexes above. Posts must have an indexed string `aura` attribute; older posts with an empty Aura are excluded when a specific Aura is selected.
 
 ## comments
-Attributes: `postId` string, `userId` string, `username` string, `imageUrl` string, `text` string.
+Attributes: `postId` string, `parentId` string (empty for top-level comments), `userId` string, `username` string, `imageUrl` string, `text` string, `helpfulCount` / `funnyCount` / `educationalCount` / `darkHumourCount` / `dadJokesCount` integers (default 0), and `reactionsCount` integer (default 0).
 
-Enable Document security. Leave collection-level read/update/delete disabled; allow collection-level create to authenticated users. The client gives each comment public read permission and update/delete permission only to its author. This assumes comments are enabled only for public posts; private-post comment access needs server-side enforcement before those posts are supported.
+Enable Document security. The client assigns public read permission and author-only update/delete permission to each comment. Comments are accepted only on public posts by the app API; strict enforcement against direct client API writes needs server-side validation.
 
 | Key | Type | Attributes | Order | Used by |
 |---|---|---|---|---|
-| `idx_post_created` | key | `postId`, `$createdAt` | ASC, DESC | `getPostComments` |
+| `idx_post_created` | key | `postId`, `$createdAt` | ASC, DESC | Chronological comment pages |
+| `idx_post_reactions` | key | `postId`, `reactionsCount` | ASC, DESC | Top Liked comment pages |
+| `idx_parent_created` | key | `parentId`, `$createdAt` | ASC, DESC | Thread/reply lookups |
 
 Add `commentsCount` as an integer attribute with default 0 to `posts`. Create the `comments` collection before enabling the UI.
+
+## comment_reactions
+Attributes: `commentId` string, `userId` string, `reaction` enum/string (`helpful`, `funny`, `educational`, `darkHumour`, `dadJokes`).
+
+Enable Document security. Reaction records are private to the reacting user.
+
+| Key | Type | Attributes | Used by |
+|---|---|---|---|
+| `uniq_comment_user` | **unique** | `commentId`, `userId` | One reaction per user per comment |
+| `idx_user_comment` | key | `userId`, `commentId` | Batched viewer reaction lookup |
+
+
 
 ## likes
 | Key | Type | Attributes | Used by |
