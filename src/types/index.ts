@@ -41,6 +41,7 @@ export type Post = Models.Document & {
   likesCount?: number;
   savesCount?: number;
   repostCount?: number;
+  commentsCount?: number;
   topScore?: number;
   trendingScore?: number;
 };
