@@ -5,8 +5,8 @@ import { motion } from "framer-motion";
 import { AnimatePresence, useMotionValue, useSpring, useTransform, type MotionValue, type SpringOptions } from 'framer-motion';
 
 export type DockItemData = {
-  icon: React.ReactNode;
-  label: React.ReactNode;
+  icon: string;
+  label: string;
   onClick: () => void;
   className?: string;
 };
@@ -117,16 +117,6 @@ function DockLabel({ children, className = '', isHovered }: DockLabelProps) {
       )}
     </AnimatePresence>
   );
-}
-
-type DockIconProps = {
-  className?: string;
-  children: React.ReactNode;
-  isHovered?: MotionValue<number>;
-};
-
-function DockIcon({ children, className = '' }: DockIconProps) {
-  return <div className={`dock-icon ${className}`}>{children}</div>;
 }
 
 export default function Dock({
