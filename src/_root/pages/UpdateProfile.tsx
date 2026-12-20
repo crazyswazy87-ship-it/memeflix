@@ -8,7 +8,6 @@ import { Textarea } from "@/components/ui/textarea";
 
 import {
   useGetUsersById,
-  useSignOutAccount,
   useUpdateUser,
 } from "@/lib/react-query/queriesAndMutations";
 
