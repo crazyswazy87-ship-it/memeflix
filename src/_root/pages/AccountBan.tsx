@@ -1,6 +1,6 @@
 import LogoutDetails from "@/components/shared/logoutDetails";
 import { DialogStickyFooter } from "@/components/shared/Terms&Condition";
-import { Ban, Headset} from "lucide-react";
+import { Ban } from "lucide-react";
 import { Link } from "react-router-dom";
 
 const AccountBan = () => {
