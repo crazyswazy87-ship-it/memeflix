@@ -9,12 +9,12 @@ import ErrorBoundary from '../src/components/shared/ErrorBoundary.tsx'
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <BrowserRouter>
-    <QueryProvider>
-      <AuthProvider>
+    <AuthProvider>
+      <QueryProvider>
         <ErrorBoundary>
           <App />
         </ErrorBoundary>
-      </AuthProvider>
-    </QueryProvider>
+      </QueryProvider>
+    </AuthProvider>
   </BrowserRouter>
 )
