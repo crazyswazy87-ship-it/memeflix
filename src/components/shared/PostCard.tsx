@@ -1,6 +1,5 @@
 
 import { useEffect, useRef, useState } from "react";
-import type { Models } from "appwrite";
 import { Link } from "react-router";
 import { AnimatePresence, motion, useInView } from "framer-motion";
 import { toast } from "sonner";
