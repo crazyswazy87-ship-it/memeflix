@@ -6,13 +6,16 @@ import { SkeletonSearch } from "@/components/shared/SearchSkeleton";
 import SimpleTooltip from "@/components/shared/SimpleTooltip";
 import { SkeletonCard } from "@/components/shared/SkeletonCard";
 import useDebounce from "@/hooks/useDebounce";
-import { useGetExplorePosts, useSearchPosts } from "@/lib/react-query/queriesAndMutations";
-import { useState } from "react";
+import { useGetExplorePosts, useGetFollowing, useSearchPosts } from "@/lib/react-query/queriesAndMutations";
+import { useUserContext } from "@/constants/context/AuthContext";
+import { rankSdlrPosts } from "@/lib/sdlr/rankPosts";
+import type { Post } from "@/types";
+import { useMemo, useState } from "react";
 
 import kakamega from "../../../public/assetss/icons/search-status-svgrepo-com (1).svg"
 
 const Explore = () => {
-
+const { user } = useUserContext();
 const [mode, setMode] = useState<"top" | "trending">("trending");
 
 const {
@@ -26,6 +29,11 @@ const {
 
   const { data: searchedPosts, isFetching: isSearchFetching } =
     useSearchPosts(debounceValue);
+  const { data: following } = useGetFollowing(user?.id);
+  const followedCreatorIds = useMemo(
+    () => new Set((following ?? []).map((item) => String(item.followingId ?? "")).filter(Boolean)),
+    [following],
+  );
 
 
 
@@ -97,7 +105,7 @@ const {
           posts.pages.map((item, index) => (
             <GridPostLists
               key={`page-${index}`}
-              posts={(item?.documents?.filter(Boolean) || []) as any}
+              posts={rankSdlrPosts((item?.documents?.filter(Boolean) || []) as unknown as Post[], { followedCreatorIds })}
             />
           ))
         )}
