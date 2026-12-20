@@ -43,12 +43,12 @@ Defined in `lib/react-query/queryClient.ts`.
 | Data | staleTime | Notes |
 |---|---|---|
 | default | 60 s | gcTime 24 h, no refetch on window focus, retry max 2, never retry 4xx except 429 |
-| Home / Explore | 60 s / 120 s | infinite, persisted to localStorage, `keepPreviousData` on tab switch |
+| Home / Explore | 5 min | infinite, max 3 pages (30 posts), persisted to localStorage, `keepPreviousData` on tab switch |
 | notifications | 120 s | updated by Realtime, refetch only on focus/reconnect |
 | my like/save/follow state | 10 min | not persisted |
 | current user | 10 min | not persisted |
 | search | 5 min | |
-Persisted: feeds, user posts, profiles, saved, users, notifications, notes (24 h, versioned `CACHE_BUSTER`). Cleared on sign-out.
+Persisted: public Home and Explore feed queries only (24 h, versioned `CACHE_BUSTER`). User-scoped profiles, saved posts, notifications, notes and interaction state are not persisted. Cache buster 2 clears the older persisted payload on upgrade. Cleared on sign-out.
 Mutations: like, save, unsave, follow, unfollow, delete are optimistic with rollback and an error toast. Lists are patched in place (`patchPostInCaches`) instead of invalidated, because invalidating an infinite query refetches every loaded page.
 
 ## 6. Redis: what to do
