@@ -22,8 +22,10 @@ const Home = () => {
   } = useGetRecentPosts();
 
   // flatten pages; cached pages render instantly while fresh data loads behind them
-  const posts = data?.pages.flatMap((page) => page?.documents ?? []);
+  // Free-mode feed window: retain/render at most 30 posts (3 x 10-post pages).
+  const posts = data?.pages.flatMap((page) => page?.documents ?? []).slice(0, 30);
 
+  // Keep the feed bounded; the query retains only the latest three 10-post pages.
   // invisible sentinel: start loading the next 10 posts before the user hits the bottom
   const { ref: sentinelRef, inView } = useInView({ rootMargin: "800px 0px" });
 

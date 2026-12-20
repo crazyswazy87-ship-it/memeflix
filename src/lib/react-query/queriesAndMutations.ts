@@ -11,7 +11,7 @@ import { ID, Query } from "appwrite";
 import { toast } from "sonner";
 
 import { QUERY_KEYS } from "./queryKeys";
-import { ONE_MINUTE } from "./queryClient";
+import { FIVE_MINUTES, ONE_MINUTE, FREE_FEED_PAGE_LIMIT } from "./queryClient";
 import { appwriteConfig, databases } from "../appwrite/config";
 import {
   EMPTY_POST_STATE,
@@ -220,7 +220,9 @@ export const useGetRecentPosts = () =>
     queryFn: ({ pageParam }) => getRecentPosts({ pageParam }),
     initialPageParam: null as string | null,
     getNextPageParam: (lastPage) => lastPage?.nextCursor ?? undefined,
-    staleTime: ONE_MINUTE,
+    staleTime: FIVE_MINUTES,
+    gcTime: 24 * 60 * ONE_MINUTE,
+    maxPages: FREE_FEED_PAGE_LIMIT,
   });
 
 /** Explore: "top" / "trending", 10 per page. Switching tabs keeps the old grid on screen. */
@@ -230,7 +232,9 @@ export const useGetExplorePosts = (mode: "top" | "trending" = "top") =>
     queryFn: ({ pageParam }) => getExplorePosts({ pageParam, mode }),
     initialPageParam: null as string | null,
     getNextPageParam: (lastPage) => lastPage?.nextCursor ?? undefined,
-    staleTime: 2 * ONE_MINUTE,
+    staleTime: 5 * ONE_MINUTE,
+    gcTime: 24 * 60 * ONE_MINUTE,
+    maxPages: FREE_FEED_PAGE_LIMIT,
     placeholderData: keepPreviousData,
   });
 
