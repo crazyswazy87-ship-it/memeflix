@@ -1,4 +1,4 @@
-import { ID, Permission, Query, Role } from 'appwrite'
+import { ID, OAuthProvider, Permission, Query, Role } from 'appwrite'
 import type {
   INewPost,
   INewUser,
@@ -400,7 +400,7 @@ export async function createUserAccount(
     const failureUrl = `${window.location.origin}/sign-in`;
 
     return account.createOAuth2Session(
-      "google",
+      OAuthProvider.Google,
       successUrl,
       failureUrl
     );
