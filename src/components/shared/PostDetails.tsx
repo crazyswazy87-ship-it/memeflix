@@ -2,7 +2,7 @@ import Loader from "@/components/shared/Loader";
 
 
 import { useState } from "react";
-import type { Models } from "appwrite";
+import type { Post } from "@/types";
 import VerifiedBadge from "./VerifiedBadge";
 import { Link } from "react-router-dom";
 import { formatCountRepost, multiFormatDateString } from "@/lib/utils";
@@ -15,7 +15,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "../ui/dropdown-menu";
-import { Button } from "@base-ui/react";
+import { Button } from "../ui/button";
 import { useUserContext } from "@/constants/context/AuthContext";
 import PostStatsRate from "./PostStatsRate";
 import { useReportPost } from "@/lib/react-query/queriesAndMutations";
@@ -26,21 +26,6 @@ import ruuse from "../../../public/assetss/icons/recovery-convert-svgrepo-com.sv
 //import ruse from "../../../public/assetss/icons/recovery-convert-svgrepo-com.svg"
 import repoo from "../../../public/assetss/icons/alarm-svgrepo-com.svg"
 import editt from "../../../public/assetss/icons/edit-svgrepo-com.svg"
-
-type Post = Models.Document & {
-  caption: string;
-  imageId: string;
-  imageUrl?: string;
-  likes: Models.Document[];
-  isRepost: boolean;
-  repostCount: number;
-  creator: {
-    $id: string;
-    username: string;
-    imageUrl?: string;
-    isVerified: boolean;
-  };
-};
 
 type PostDetailsProps = {
   post: Post;
@@ -67,6 +52,8 @@ const PostDetails = ({ post }: PostDetailsProps) => {
 
     await reportPost({
       postId: post.$id,
+      userId: user?.id || "",
+      creatorId: post.creator.$id,
       reason,
       details,
     });
