@@ -44,9 +44,6 @@ const UserCard = ({ user }: UserCardProps) => {
   const loading = followingLoading || unfollowingLoading;
 
   // counts come with the user document - no per-card requests
-  const pluggedIn = user?.followersCount ?? 0;
-  const plugs = user?.followingCount ?? 0;
-
   const handleFollow = () => {
     if (!currentUser || !user || loading) return;
 
