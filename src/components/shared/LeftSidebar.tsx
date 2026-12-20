@@ -69,10 +69,9 @@ const LeftSidebar = () => {
       mention: 0,
     };
 
-    notifications.forEach((n: { isRead?: boolean; type?: keyof typeof c }) => {
-      if (!n.isRead && c[n.type] !== undefined) {
-        c[n.type]++;
-      }
+    notifications.forEach((n: { isRead?: boolean; type?: string }) => {
+      const type = n.type as keyof typeof c | undefined;
+      if (!n.isRead && type && type in c) c[type]++;
     });
 
     return c;
