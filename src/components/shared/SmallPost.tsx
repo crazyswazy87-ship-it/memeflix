@@ -1,4 +1,4 @@
-import type { Models } from "appwrite";
+import type { Post } from "@/types";
 import {
   Dialog,
   DialogContent,
@@ -17,22 +17,6 @@ import { useEffect, useState } from "react";
 import AiCon from "./AiCon";
 import PostDetails from "./PostDetails";
 import { useGetCurrentUser } from "@/lib/react-query/queriesAndMutations";
-
-type Post = Models.Document & {
-  caption: string;
-  imageId: string;
-  imageUrl?: string;
-  likesCount: number;
-  likes: Models.Document[];
-  isRepost: boolean;
-  repostCount: number;
-  creator: {
-    $id: string;
-    username: string;
-    imageUrl?: string;
-    isVerified: boolean;
-  };
-};
 
 type GridPostListProps = {
   posts: Post[];
