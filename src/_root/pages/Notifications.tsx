@@ -19,6 +19,7 @@ import ment from "../../../public/assetss/icons/tag.png";
 import { Link } from "react-router-dom";
 import { useQueryClient } from "@tanstack/react-query";
 import { SkeletonDemo } from "@/components/shared/SkeletonDemo";
+import type { Post } from "@/types";
 
 const timeAgo = (date: string) => {
   const seconds = Math.floor(
@@ -216,7 +217,7 @@ const Notifications = () => {
               <Loader />
             ) : (
               <PostDetails
-                post={postData}
+                post={postData as Post}
                 userId={postData.creator.$id}
               />
             )}
