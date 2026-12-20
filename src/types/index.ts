@@ -39,6 +39,7 @@ export type Post = Models.Document & {
 
   // Reposts / shared posts
   originalPostId?: string;
+  isRepost?: boolean;
 
   // Engagement
   likes?: Models.Document[];
