@@ -53,7 +53,6 @@ type GridPostListProps = {
 const GridPostLists = ({
   posts,
   showUser = true,
-  showStats = true,
   isLoading = false,
 }: GridPostListProps) => {
   const { user } = useUserContext();
