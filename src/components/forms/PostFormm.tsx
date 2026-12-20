@@ -153,6 +153,9 @@ useEffect(() => {
 
     const newPost = await createPost({
     ...values,
+    aura: values.aura ?? "",
+    visibility: "Everyone",
+    postType: values.file?.[0]?.type.startsWith("video/") ? "video" : values.file?.length ? "image" : "text",
     imageUrl: post?.imageUrl,
     imageId: post?.imageId,
     //originalPostId: post?.originalPostId,
