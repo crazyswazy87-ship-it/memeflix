@@ -141,7 +141,7 @@ const SupportPage = () => {
                   setOpenTerms(true);
                 } else if (item.action === "guidelines") {
                   setOpenGuidelines(true);
-                } else {
+                } else if (item.route) {
                   navigate(item.route);
                 }
               }}
