@@ -241,7 +241,7 @@ const UpdateProfile = () => {
       username: finalUsername,
       name,
       bio,
-      phoneNumber: phoneNumber.trim() !== "" ? phoneNumber : null, // ✅ FIX
+      phoneNumber: phoneNumber.trim(), // ✅ FIX
       file,
       imageUrl: ProfileUser.imageUrl,
       imageId: ProfileUser.imageId,
