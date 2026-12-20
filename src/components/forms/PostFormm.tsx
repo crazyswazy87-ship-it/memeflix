@@ -107,7 +107,7 @@ const PostFormm = ({post, action}: PostFormProps) => {
   const navigate = useNavigate();
 
   const [fileUrl, setFileUrl] = useState("");
-  const fileInputRef = useRef<HTMLInputElement | null>(null);
+  const fileInputRef = useRef<HTMLInputElement>(null);
 
 const form = useForm<z.infer<typeof PostValidation>>({
   resolver: zodResolver(PostValidation),
@@ -140,7 +140,7 @@ useEffect(() => {
         postId: post.$id,
         imageId: post?.imageId,
         imageUrl: post?.imageUrl,
-        userId: user.id,
+
       });
 
       if (!updatedPost) {
