@@ -49,6 +49,8 @@ interface PostDraft {
 type PostType = "text" | "image" | "video";
 
 export interface PromptInputProps {
+  mode?: "create" | "edit";
+  postId?: string;
   originalPostId?: string;
   initialImageUrl?: string;
   initialImageId?: string;
