@@ -13,13 +13,17 @@ export type Save = Models.Document & {
 
 export type User = Models.Document & {
   $id: string;
+  username?: string;
+  name?: string;
+  imageUrl?: string;
+  isVerified?: boolean;
 };
 
 export type PostType = "text" | "image" | "video";
 
 export type Post = Models.Document & {
   caption: string;
-  creator: User;
+  creator: User & { username: string; isVerified?: boolean };
 
   // Post layout and media
   postType?: PostType;
