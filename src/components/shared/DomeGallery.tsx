@@ -35,7 +35,7 @@ type DomeGalleryProps = {
 type ItemDef = {
   src: string;
   alt: string;
-  name: string;
+  name?: string;
   x: number;
   y: number;
   sizeX: number;
