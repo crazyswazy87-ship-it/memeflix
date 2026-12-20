@@ -50,7 +50,7 @@ const Home = () => {
   return (
     <div className="flex flex-1 justify-center p-4">
       <div className="home-container w-ful max-w-3xl">
-          {isPostLoading && !posts ? (
+          {isPostLoading && posts.length === 0 ? (
              <div className="ngosti">
                 <OccupationsSkeleton />
                 <span className="hellen mt-3">Summoning humour</span>
