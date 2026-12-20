@@ -1,7 +1,7 @@
 
 import { AnimatePresence } from 'framer-motion';
 import React, { Children, useLayoutEffect, useRef, useState, type HTMLAttributes, type JSX, type ReactNode } from 'react';
-import { motion } from 'framer-motion';
+import { motion, type Variants } from 'framer-motion';
 
 interface StepperProps extends HTMLAttributes<HTMLDivElement> {
   children: ReactNode;
@@ -71,11 +71,6 @@ export default function Stepper({
       setDirection(1);
       updateStep(currentStep + 1);
     }
-  };
-
-  const handleComplete = () => {
-    setDirection(1);
-    updateStep(totalSteps + 1);
   };
 
   return (
