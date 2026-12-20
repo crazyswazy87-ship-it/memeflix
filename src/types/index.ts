@@ -28,12 +28,14 @@ export type Post = Models.Document & {
   // Post layout and media
   postType?: PostType;
   imageUrl?: string;
+  previewUrl?: string;
   imageId?: string;
   videoId?: string;
+  videoUrl?: string;
 
   // Post metadata
   aura?: string;
-  hashtag?: string;
+  hashtag?: string | string[];
   visibility?: string;
   sensitive?: boolean;
 
