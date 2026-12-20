@@ -75,10 +75,9 @@ const Topbar = () => {
       mention: 0,
     };
 
-    notifications.forEach((n: any) => {
-      if (!n.isRead && c[n.type] !== undefined) {
-        c[n.type]++;
-      }
+    notifications.forEach((n: { isRead?: boolean; type?: string }) => {
+      const type = n.type as keyof typeof c | undefined;
+      if (!n.isRead && type && type in c) c[type]++;
     });
 
     return c;
