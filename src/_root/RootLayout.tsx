@@ -1,4 +1,4 @@
-import { Suspense, useState } from "react";
+import { Suspense } from "react";
 import { Outlet } from "react-router-dom";
 
 import LeftSidebar from "@/components/shared/LeftSidebar";
@@ -12,18 +12,13 @@ import { useNotificationsRealtime } from "@/hooks/useNotificationsRealtime";
 const PrivateShell = () => {
   const { user } = useUserContext();
 
-  const [sidebarOpen, setSidebarOpen] = useState(false);
-
   useNotificationsRealtime(user?.id || undefined);
 
   return (
     <div className="w-full min-h-screen md:flex bg-black">
       <Topbar />
 
-      <LeftSidebar
-        isOpen={sidebarOpen}
-        onClose={() => setSidebarOpen(false)}
-      />
+      <LeftSidebar />
 
       <section className="flex flex-1 min-w-0 min-h-screen">
         <Suspense
@@ -37,11 +32,7 @@ const PrivateShell = () => {
         </Suspense>
       </section>
 
-      {!sidebarOpen && (
-        <BottomNavBar
-          onMenuClick={() => setSidebarOpen(true)}
-        />
-      )}
+      <BottomNavBar />
     </div>
   );
 };
