@@ -12,7 +12,7 @@ import AnlyIcon from "@/components/shared/AnlyIcon";
 
 import PostDetails from "@/components/shared/PostDetails";
 import { useState } from "react";
-import type { Models } from "appwrite";
+import type { Post } from "@/types";
 import Anreuser from "@/components/shared/Anreuser";
 import Anliker from "@/components/shared/Anliker";
 
@@ -90,25 +90,6 @@ const SpiralGraph = ({
 /* =========================
    TYPES (FIXED)
 ========================= */
-type Post = Models.Document & {
-  caption: string;
-  imageId: string;
-  imageUrl?: string;
-
-  likesCount?: number;
-  savesCount?: number;
-
-  repostCount: number;
-  isRepost: boolean;
-
-  creator: {
-    $id: string;
-    username: string;
-    imageUrl?: string;
-    isVerified: boolean;
-  };
-};
-
 /* =========================
    MAIN COMPONENT
 ========================= */
@@ -122,7 +103,7 @@ const Analytics = () => {
   const { data: newFollowers3d = 0 } = useGetNewFollowers(user.id, 3);
   const { data: newFollowers24h = 0 } = useGetNewFollowers(user.id, 1);
 
-  const totalFollowers = currentUser?.followersCount || 0;
+  const totalFollowers = Number((currentUser as { followersCount?: number } | null)?.followersCount) || 0;
 
   // ✅ DERIVED METRICS
   const growthRate =
