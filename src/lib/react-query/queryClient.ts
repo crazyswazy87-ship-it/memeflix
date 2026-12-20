@@ -22,7 +22,7 @@ type HttpLikeError = { code?: number };
 export const queryClient = new QueryClient({
   defaultOptions: {
     queries: {
-      staleTime: FIVE_MINUTES,
+      staleTime: ONE_MINUTE,
       gcTime: ONE_DAY,
       retry: (failureCount, error) => {
         const code = (error as HttpLikeError | null)?.code;
@@ -48,7 +48,7 @@ export const queryClient = new QueryClient({
 const STORAGE_KEY = "memeflix-query-cache-v1";
 
 /** Bump when the shape of cached data changes so old caches are dropped. */
-export const CACHE_BUSTER = "1";
+export const CACHE_BUSTER = "2";
 
 /**
  * Only public, re-fetchable lists are written to localStorage.
