@@ -2,14 +2,7 @@ import { useGetAdminAnalytics } from "@/lib/react-query/queriesAndMutations";
 import Loader from "@/components/shared/Loader";
 import { formatCount } from "@/lib/utils";
 import { useState } from "react";
-import type { Models } from "appwrite";
 
-type Post = Models.Document & {
-  caption: string;
-  likesCount?: number;
-  savesCount?: number;
-  repostCount?: number;
-};
 
 const Admin = () => {
   const { data, isPending } = useGetAdminAnalytics();
@@ -97,7 +90,7 @@ const Admin = () => {
         <div className="space-y-4">
           <h2 className="text-lg font-bold">Top Performing Posts</h2>
 
-          {data.topPosts?.map((post: Post) => (
+          {data.topPosts?.map((post) => (
             <div
               key={post.$id}
               className="bg-dark-3 p-4 rounded-xl hover:bg-dark-4 transition"
