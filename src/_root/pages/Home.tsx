@@ -6,12 +6,15 @@ import { OccupationsSkeleton } from "@/components/shared/OccupationSkeleton";
 import PostCard from "@/components/shared/PostCard";
 import { SkeletonCard } from "@/components/shared/SkeletonCard";
 import Loader from "@/components/shared/Loader";
-import { useGetRecentPosts } from "@/lib/react-query/queriesAndMutations";
+import { useGetFollowing, useGetRecentPosts } from "@/lib/react-query/queriesAndMutations";
+import { useUserContext } from "@/constants/context/AuthContext";
+import { rankSdlrPosts } from "@/lib/sdlr/rankPosts";
 import type { Post } from "@/types";
 import { useInView } from "react-intersection-observer";
-import { useEffect } from "react";
+import { useEffect, useMemo } from "react";
 
 const Home = () => {
+  const { user } = useUserContext();
   
   const {
     data,
