@@ -8,6 +8,7 @@ import { Textarea } from "@/components/ui/textarea";
 
 import {
   useGetUsersById,
+  useSignOutAccount,
   useUpdateUser,
 } from "@/lib/react-query/queriesAndMutations";
 
@@ -60,7 +61,7 @@ const UpdateProfile = () => {
     "memeflixxx",
   ];
 
-  const { mutate: signOut, isSuccess } = useSignOutAccount();
+  const { isSuccess } = useSignOutAccount();
   const { user } = useUserContext();
 
   // 🔐 Logout redirect fix
