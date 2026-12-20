@@ -20,6 +20,7 @@ import { useGetCurrentUser } from "@/lib/react-query/queriesAndMutations";
 
 type GridPostListProps = {
   posts: Post[];
+  showUser?: boolean;
 };
 
 const formatCount = (num: number) => {
