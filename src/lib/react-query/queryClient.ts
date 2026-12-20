@@ -6,12 +6,15 @@ import { QUERY_KEYS } from "./queryKeys";
  * One shared QueryClient for the whole app.
  *
  * Strategy (see docs/REPORT.md section 5):
- *  - staleTime 60s  -> navigating between pages never re-fetches fresh data
+ *  - staleTime 5m for public feeds -> fewer repeat Appwrite reads while browsing
  *  - gcTime 24h     -> cached data survives long enough to be persisted
  *  - no retries on 4xx (auth / permission / not found never fix themselves)
  *  - cached data stays on screen when a refetch fails or the user is offline
  */
 export const ONE_MINUTE = 60 * 1000;
+export const FIVE_MINUTES = 5 * ONE_MINUTE;
+export const FREE_FEED_POST_LIMIT = 30;
+export const FREE_FEED_PAGE_LIMIT = FREE_FEED_POST_LIMIT / 10;
 export const ONE_DAY = 24 * 60 * ONE_MINUTE;
 
 type HttpLikeError = { code?: number };
@@ -19,7 +22,7 @@ type HttpLikeError = { code?: number };
 export const queryClient = new QueryClient({
   defaultOptions: {
     queries: {
-      staleTime: ONE_MINUTE,
+      staleTime: FIVE_MINUTES,
       gcTime: ONE_DAY,
       retry: (failureCount, error) => {
         const code = (error as HttpLikeError | null)?.code;
@@ -52,14 +55,9 @@ export const CACHE_BUSTER = "1";
  * Auth (current user), per-user interaction state and mutations are NOT persisted.
  */
 const PERSISTED_ROOT_KEYS = new Set<string>([
+  // Only globally public feeds are safe to persist across browser sessions.
   QUERY_KEYS.GET_RECENT_POSTS,
   QUERY_KEYS.GET_EXPLORE_POSTS,
-  QUERY_KEYS.GET_USER_POSTS,
-  QUERY_KEYS.GET_USER_BY_ID,
-  QUERY_KEYS.GET_SAVED_POSTS,
-  QUERY_KEYS.GET_USERS,
-  "GET_NOTIFICATIONS",
-  "NOTES",
 ]);
 
 export const shouldPersistQuery = (queryKey: readonly unknown[]): boolean =>
