@@ -7,7 +7,7 @@ import PostCard from "@/components/shared/PostCard";
 import { SkeletonCard } from "@/components/shared/SkeletonCard";
 import Loader from "@/components/shared/Loader";
 import { useGetRecentPosts } from "@/lib/react-query/queriesAndMutations";
-import type { Models } from "appwrite";
+import type { Post } from "@/types";
 import { useInView } from "react-intersection-observer";
 import { useEffect } from "react";
 
@@ -47,8 +47,8 @@ const Home = () => {
             <Occupation />
             
             <ul className="flex flex-1 flex-col gap-7 w-full pt-5 ">
-              {posts?.map((post: Models.Document) => (
-                <PostCard post={post} key={post.$id}/>
+              {posts?.map((post) => (
+                <PostCard post={post as Post} key={post.$id}/>
               ))}
             </ul>
             <div ref={sentinelRef} aria-hidden="true" />
