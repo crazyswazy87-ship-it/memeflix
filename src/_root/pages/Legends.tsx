@@ -1,5 +1,4 @@
 import Loader from "@/components/shared/Loader";
-import MemelordSearchInput from "@/components/shared/MemelordsSearchInput";
 import VerifiedBadge from "@/components/shared/VerifiedBadge";
 import { useGetUsersById } from "@/lib/react-query/queriesAndMutations";
 import { useInView } from "framer-motion";
