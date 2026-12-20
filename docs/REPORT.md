@@ -48,7 +48,7 @@ Defined in `lib/react-query/queryClient.ts`.
 | my like/save/follow state | 10 min | not persisted |
 | current user | 10 min | not persisted |
 | search | 5 min | |
-Persisted: public Home and Explore feed queries only (24 h, versioned `CACHE_BUSTER`). User-scoped profiles, saved posts, notifications, notes and interaction state are not persisted. Cache buster 2 clears the older persisted payload on upgrade. Cleared on sign-out.
+Persisted: Home and Explore feed queries only (24 h, versioned `CACHE_BUSTER`), partitioned by authenticated account ID so private/visibility-scoped feed snapshots cannot be restored under another account. Anonymous sessions do not persist. User-scoped profiles, saved posts, notifications, notes and interaction state are not persisted. Cache buster 2 invalidates old payloads. All account partitions are cleared on sign-out.
 Mutations: like, save, unsave, follow, unfollow, delete are optimistic with rollback and an error toast. Lists are patched in place (`patchPostInCaches`) instead of invalidated, because invalidating an infinite query refetches every loaded page.
 
 ## 6. Redis: what to do
