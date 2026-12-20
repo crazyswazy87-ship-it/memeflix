@@ -60,31 +60,7 @@ import ShinyText from "./ShinyText";
 // TYPES
 // ======================================================
 
-type PostType = "text" | "image" | "video";
-
-type Post = Models.Document & {
-  caption: string;
-  postType?: PostType;
-  imageId?: string;
-  imageUrl?: string;
-  previewUrl?: string;
-  videoId?: string;
-  videoUrl?: string;
-  aura?: string;
-  hashtag?: string | string[];
-  visibility?: string;
-  sensitive?: boolean;
-  likes: Models.Document[];
-  originalPostId: string | null;
-  repostCount: number;
-  savesCount?: number;
-  creator: {
-    $id: string;
-    username: string;
-    imageUrl?: string;
-    isVerified: boolean;
-  };
-};
+import type { Post } from "@/types";
 
 type PostCardProps = {
   post: Post;
