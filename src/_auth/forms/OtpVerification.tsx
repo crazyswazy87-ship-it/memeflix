@@ -8,6 +8,7 @@ type OtpVerificationProps = {
   verifying?: boolean;
   error?: boolean;
   onChange: (value: string) => void;
+  onResend?: () => void | Promise<void>;
 };
 
 const OtpVerification = ({
@@ -17,7 +18,7 @@ const OtpVerification = ({
   verifying = false,
   error = false,
   onChange,
-
+  onResend,
 }: OtpVerificationProps) => {
   const inputRef = useRef<HTMLInputElement>(null);
   const [resendIn, setResendIn] = useState(24);
@@ -67,6 +68,8 @@ const OtpVerification = ({
     if (resendIn > 0 || disabled) {
       return;
     }
+
+    if (!onResend) return;
 
     await onResend();
 
@@ -145,6 +148,15 @@ const OtpVerification = ({
           })}
         </div>
       </div>
+
+      <button
+        type="button"
+        onClick={handleResend}
+        disabled={disabled || resendIn > 0 || !onResend}
+        className="otpv-resend"
+      >
+        {resendIn > 0 ? `Resend code in ${resendIn}s` : "Resend code"}
+      </button>
     </div>
   );
 };
