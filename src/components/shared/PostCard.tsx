@@ -59,7 +59,7 @@ import ShinyText from "./ShinyText";
 // TYPES
 // ======================================================
 
-import type { Post } from "@/types";
+import type { Post, PostType } from "@/types";
 
 type PostCardProps = {
   post: Post;
@@ -930,7 +930,7 @@ const PostCard = ({ post }: PostCardProps) => {
                 </DrawerHeader>
 
                 <div className="min-h-0 overflow-y-auto px-4 py-3">
-                  <Comments postId={post.$id} />
+                  <Comments />
                 </div>
               </DrawerContent>
             </Drawer>
