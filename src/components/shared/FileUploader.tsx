@@ -6,7 +6,7 @@ import kibz from "../../../public/assetss/images/default-memee.png";
 type FileUploaderProps = {
   fieldChange: (FILES: File[]) => void;
   mediaUrl?: string;
-  fileInputRef?: React.RefObject<HTMLInputElement>;
+  fileInputRef?: React.RefObject<HTMLInputElement | null>;
 };
 
 const DEFAULT_IMAGE_URL = kibz;
