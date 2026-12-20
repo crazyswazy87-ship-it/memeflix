@@ -23,7 +23,7 @@ const FileUploader = ({
   mediaUrl,
   fileInputRef,
 }: FileUploaderProps) => {
-  const [file, setFile] = useState<File[]>([]);
+  const [, setFile] = useState<File[]>([]);
   const [fileUrl, setFileUrl] = useState<string>("");
 
 
@@ -61,17 +61,6 @@ const FileUploader = ({
   );
 
   
-  const handleUseDefault = async () => {
-    try {
-      const f = await urlToFile(DEFAULT_IMAGE_URL, "default-meme.png");
-      setFile([f]);
-      fieldChange([f]);
-      setFileUrl(DEFAULT_IMAGE_URL);
-    } catch (err) {
-      console.error("Failed to apply default image", err);
-    }
-  };
-
   const { getRootProps, getInputProps } = useDropzone({
     onDrop,
     accept: {
