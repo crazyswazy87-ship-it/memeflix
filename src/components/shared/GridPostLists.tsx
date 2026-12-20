@@ -1,6 +1,6 @@
 import { useUserContext } from "@/constants/context/AuthContext";
 import { formatCountRepost } from "@/lib/utils";
-import type { Models } from "appwrite";
+import type { Post } from "@/types";
 import { Link} from "react-router-dom";
 import { Button } from "@/components/ui/button";
 
@@ -42,22 +42,6 @@ import ruse from "../../../public/assetss/icons/recovery-convert-svgrepo-com.svg
 import repoo from "../../../public/assetss/icons/alarm-svgrepo-com.svg"
 import detail from "../../../public/assetss/icons/maximize-1-svgrepo-com.svg"
 import editt from "../../../public/assetss/icons/edit-svgrepo-com.svg"
-
-type Post = Models.Document & {
-  caption: string
-  imageId: string
-  imageUrl?: string
-  previewUrl?: string   
-  repostCount: number  
-  originalPostId: string | null
-  likes: Models.Document[]
-  creator: {
-    $id: string
-    username: string
-    imageUrl?: string
-    isVerified: boolean
-  }
-}
 
 type GridPostListProps = {
   posts: Post[];
