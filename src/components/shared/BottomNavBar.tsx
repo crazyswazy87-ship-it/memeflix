@@ -1,4 +1,3 @@
-import { useState } from "react"
 import { useNavigate, useLocation } from "react-router-dom"
 
 import home from "../../../public/assetss/icons/home-smile-svgrepo-com.svg"
@@ -65,10 +64,8 @@ export function BottomNavBar({
   const navigate = useNavigate()
   const { pathname } = useLocation()
 
-  const [active, setActive] = useState(defaultActive)
 
   const handleSelect = (item: NavItem) => {
-    setActive(item.id)
     onChange?.(item.id)
 
     // Navigate to the same route as the LeftSidebar
