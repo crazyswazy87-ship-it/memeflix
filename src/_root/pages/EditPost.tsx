@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Link, useParams, useNavigate } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
 import Loader from "@/components/shared/Loader";
 import "../../styles/PromptInput.css";
 import { useGetPostById } from "@/lib/react-query/queriesAndMutations";
@@ -9,7 +9,6 @@ import { PromptInput } from "@/components/ui/PromptInput";
 
 const EditPost = () => {
   const { id } = useParams();
-  const navigate = useNavigate();
 
   const { data: post, isPending } = useGetPostById(id || "");
 
