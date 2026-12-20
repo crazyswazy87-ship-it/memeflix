@@ -48,7 +48,7 @@ const Home = () => {
             
             <ul className="flex flex-1 flex-col gap-7 w-full pt-5 ">
               {posts?.map((post) => (
-                <PostCard post={post as Post} key={post.$id}/>
+                <PostCard post={post as unknown as Post} key={post.$id}/>
               ))}
             </ul>
             <div ref={sentinelRef} aria-hidden="true" />
