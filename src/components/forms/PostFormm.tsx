@@ -99,7 +99,7 @@ const PostFormm = ({post, action}: PostFormProps) => {
   const [selectedAura, setSelectedAura] = useState("");
   const { mutateAsync: createPost, isPending: isLoadingCreate } =
   useCreatePost();
-  const { mutateAsync: updatePost, isLoading: isLoadingUpdate } =
+  const { mutateAsync: updatePost, isPending: isLoadingUpdate } =
     useUpdatePost();
 
 
@@ -140,7 +140,6 @@ useEffect(() => {
         postId: post.$id,
         imageId: post?.imageId,
         imageUrl: post?.imageUrl,
-        originalPostId: post?.originalPostId,
         userId: user.id,
       });
 
@@ -156,7 +155,6 @@ useEffect(() => {
     ...values,
     imageUrl: post?.imageUrl,
     imageId: post?.imageId,
-    isRepost: !!post?.originalPostId,
     //originalPostId: post?.originalPostId,
     userId: user.id,
     });
@@ -204,7 +202,6 @@ useEffect(() => {
                   {/* Input */}
                   <div className="mt-1 border-b border-white/10 pb-0">
                     <Textarea
-                      type="text"
                       placeholder="What’s on your mind?"
                       className="input4"
                       {...field}
