@@ -13,7 +13,6 @@ import AnlyIcon from "@/components/shared/AnlyIcon";
 
 import PostDetails from "@/components/shared/PostDetails";
 import { useState } from "react";
-import type { Post } from "@/types";
 import Anreuser from "@/components/shared/Anreuser";
 import Anliker from "@/components/shared/Anliker";
 
