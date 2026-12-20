@@ -17,6 +17,7 @@ import { useUserContext } from "@/constants/context/AuthContext";
 
 // IMPORTANT: Appwrite account
 import { account } from "@/lib/appwrite/config";
+import { OAuthProvider } from "appwrite";
 
 import {
   useEffect,
@@ -371,7 +372,7 @@ const SigninForm = () => {
 
     try {
       account.createOAuth2Session(
-        "google",
+        OAuthProvider.Google,
         `${window.location.origin}/auth-loading`,
         `${window.location.origin}/sign-in`
       );
