@@ -395,7 +395,6 @@ export const useLikePost = () => {
         postId,
         userId,
         existingLikeId: known ? known.likeId : undefined,
-        existingEmoji: known ? known.emoji : undefined,
       });
     },
 
