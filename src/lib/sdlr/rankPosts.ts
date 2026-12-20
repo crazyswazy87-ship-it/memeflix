@@ -5,9 +5,6 @@ export type SdlrSignals = {
   now?: number;
 };
 
-const clamp = (value: number, min: number, max: number) =>
-  Math.min(max, Math.max(min, value));
-
 const ageInHours = (createdAt: string | undefined, now: number) => {
   if (!createdAt) return 24;
   const timestamp = Date.parse(createdAt);
