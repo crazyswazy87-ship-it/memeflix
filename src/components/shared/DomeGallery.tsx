@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useCallback } from 'react';
-//import { useGesture } from '@use-gesture/react';
+import { useGesture } from '@use-gesture/react';
 
 
 import meme from "../../../public/assetss/images/memeflix-icon.jpg";
@@ -151,7 +151,7 @@ function buildItems(pool: ImageItem[], seg: number): ItemDef[] {
 
   const normalizedImages = pool.map(image => {
     if (typeof image === 'string') {
-      return { src: image, alt: '' };
+      return { src: image, alt: '', name: '' };
     }
     return {
       src: image.src || "",
