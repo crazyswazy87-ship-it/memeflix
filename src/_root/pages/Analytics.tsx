@@ -1,4 +1,5 @@
 import { useUserContext } from "@/constants/context/AuthContext";
+import type { Post } from "@/types";
 import {
   useGetCurrentUser,
   useGetNewFollowers,
