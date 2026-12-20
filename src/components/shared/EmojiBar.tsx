@@ -1,4 +1,4 @@
-import { formatCount, type formatCountRepost } from "@/lib/utils";
+import { formatCount } from "@/lib/utils";
 import { motion } from "framer-motion";
 
 type EmojiBarProps = {
