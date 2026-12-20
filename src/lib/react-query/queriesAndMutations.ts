@@ -382,7 +382,6 @@ export const useLikePost = () => {
     mutationFn: async ({
       postId,
       userId,
-      emoji,
     }: {
       postId: string;
       userId: string;
