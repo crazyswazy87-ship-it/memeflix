@@ -1,5 +1,6 @@
 
 import Loader from "@/components/shared/Loader";
+import type { Post } from "@/types";
 import { Button } from "@/components/ui/button";
 import {
   useFollowUser,
@@ -270,8 +271,8 @@ const Profile = () => {
       maximumFractionDigits: 1,
     }).format(num);
 
-  const sortedPosts = useMemo(() => {
-    return [...(userPosts || [])].sort((a, b) => {
+  const sortedPosts = useMemo<Post[]>(() => {
+    return ([...(userPosts || [])] as Post[]).sort((a, b) => {
       if (filter === "recent") {
         return (
           new Date(b.$createdAt).getTime() -
