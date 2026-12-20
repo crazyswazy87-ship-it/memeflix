@@ -4,7 +4,7 @@ import like from "../../../public/assetss/images/pot.png"
 
 // CapCut-style jitter = noise-based camera shake + RGB split + scanlines
 export default function GlitchJitterScreen() {
-  const frameRef = useRef(null);
+  const frameRef = useRef<HTMLDivElement | null>(null);
   const [enabled, setEnabled] = useState(true);
 
   const tRef = useRef(0);
@@ -12,7 +12,7 @@ export default function GlitchJitterScreen() {
   useEffect(() => {
     if (!enabled) return;
 
-    let raf;
+    let raf: number;
 
     const tick = () => {
       tRef.current += 0.01;
