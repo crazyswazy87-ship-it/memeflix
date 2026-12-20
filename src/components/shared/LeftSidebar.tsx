@@ -35,7 +35,7 @@ const LeftSidebar = () => {
   const { user } = useUserContext();
 
   const userId = user?.id || "";
-  const accountId = user?.accountId || "";
+  const accountId = user?.id || "";
 
   const { data: userPosts = [] } = useGetUserPosts(userId);
 
@@ -46,7 +46,7 @@ const LeftSidebar = () => {
     useGetFollowingCount(accountId);
 
   const postsCount = userPosts.length;
-  const { mutate: signOut, isSuccess } = useSignOutAccount();
+  const { isSuccess } = useSignOutAccount();
   const queryClient = useQueryClient();
 
 
@@ -69,7 +69,7 @@ const LeftSidebar = () => {
       mention: 0,
     };
 
-    notifications.forEach((n: any) => {
+    notifications.forEach((n: { isRead?: boolean; type?: keyof typeof c }) => {
       if (!n.isRead && c[n.type] !== undefined) {
         c[n.type]++;
       }
