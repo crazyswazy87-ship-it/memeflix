@@ -348,7 +348,7 @@ const SkeletonCard = () => (
                               <p className={`tgl ${user?.id !== post?.creator.$id && "hidden"}`}
                                 onClick={() =>
                               !isDeleting &&
-                              handleDeletePost(post.$id, post.imageId)
+                              handleDeletePost(post.$id, post.imageId ?? "")
                             }>
                                 Delete
                               </p>
