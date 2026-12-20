@@ -1,6 +1,8 @@
 import ReelsCarousel from "@/components/shared/reelsCarousel";
 
 
+type Reel = { id: string; src: string; poster: string };
+
 const Drops = () => {
   const reels: Reel[] = [
     { id: "1", src: "/reels/reel-1.mp4", poster: "/reels/reel-1.jpg" },
