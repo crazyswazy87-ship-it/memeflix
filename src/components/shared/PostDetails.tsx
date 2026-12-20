@@ -168,7 +168,7 @@ const PostDetails = ({ post }: PostDetailsProps) => {
                       <DropdownMenuItem
                         variant="destructive"
                         onClick={() =>
-                          handleDeletePost(post.$id, post.imageId)
+                          handleDeletePost(post.$id, post.imageId ?? "")
                         }
                       >
                         <img
@@ -201,7 +201,7 @@ const PostDetails = ({ post }: PostDetailsProps) => {
         <hr className="boder w-105 mb-2 mt-2 boder-dark-4/80" />
 
         {/* STATS (FIXED) */}
-        <PostStatsRate post={post} />
+        <PostStatsRate post={post} userId={user?.id || ""} />
       </div>
 
       {/* REPORT MODAL */}
