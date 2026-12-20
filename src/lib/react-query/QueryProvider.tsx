@@ -25,7 +25,9 @@ export const QueryProvider = ({ children }: { children: ReactNode }) => {
         buster: CACHE_BUSTER,
         dehydrateOptions: {
           shouldDehydrateQuery: (query) =>
-            query.state.status === "success" && shouldPersistQuery(query.queryKey),
+            isAuthenticated &&
+            query.state.status === "success" &&
+            shouldPersistQuery(query.queryKey),
         },
       }}
     >
