@@ -45,7 +45,7 @@ export default function QuickSettingsReveal(): JSX.Element {
   );
 
   const endDrag = useCallback(
-    (e: React.PointerEvent<HTMLDivElement>) => {
+    () => {
       if (!dragging) return;
       setDragging(false);
       const progress = reveal / MAX_REVEAL;
