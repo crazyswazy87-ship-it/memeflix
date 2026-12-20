@@ -199,14 +199,14 @@ const SkeletonCard = () => (
                 )}
 
                 <div className="btrr btn-edit">
-                  {(post.repostCount > 0 || post.originalPostId) && (
+                  {((post.repostCount ?? 0) > 0 || post.originalPostId) && (
                     <p
                       className={`reused ${
-                        post.repostCount === 0 ? "text-gray-400 opacity-60" : "text-white"
+                        (post.repostCount ?? 0) === 0 ? "text-gray-400 opacity-60" : "text-white"
                       }`}
                     >
                       <img src={ruuse} className="reuse-icc" />
-                      {formatCountRepost(post.repostCount)}
+                      {formatCountRepost(post.repostCount ?? 0)}
                     </p>
                   )}
 
@@ -334,7 +334,7 @@ const SkeletonCard = () => (
                             variant="destructive"
                             onClick={() =>
                               !isDeleting &&
-                              handleDeletePost(post.$id, post.imageId)
+                              handleDeletePost(post.$id, post.imageId ?? "")
                             }
                           >
                             <div className="deta1ls-sec">
