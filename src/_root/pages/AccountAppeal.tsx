@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { Headset, History } from "lucide-react";
 
 const AccountAppeal = () => {
   const [message, setMessage] = useState("");
