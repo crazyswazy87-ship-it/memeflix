@@ -217,7 +217,7 @@ const Notifications = () => {
               <Loader />
             ) : (
               <PostDetails
-                post={postData as Post}
+                post={postData as unknown as Post}
                 userId={postData.creator.$id}
               />
             )}
