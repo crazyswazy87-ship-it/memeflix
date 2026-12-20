@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { CartesianChartProps } from '../util/types';
+type CartesianChartProps<T> = React.SVGProps<SVGSVGElement> & { data?: T[] };
 /**
  * @consumes ResponsiveContainerContext
  * @provides CartesianViewBoxContext
