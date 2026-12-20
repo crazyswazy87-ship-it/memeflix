@@ -272,7 +272,7 @@ const Profile = () => {
     }).format(num);
 
   const sortedPosts = useMemo<Post[]>(() => {
-    return ([...(userPosts || [])] as Post[]).sort((a, b) => {
+    return ([...(userPosts || [])] as unknown as Post[]).sort((a, b) => {
       if (filter === "recent") {
         return (
           new Date(b.$createdAt).getTime() -
