@@ -1,9 +1,8 @@
 import BseVen from "@/components/shared/BseVen";
 import { Card, CardContent } from "@/components/ui/card";
-import { motion } from "framer-motion";
-import YouTubePlayer from "./YouTubePlayer";
+import { motion, type Variants } from "framer-motion";
 
-const fadeUp = {
+const fadeUp: Variants = {
   hidden: { opacity: 0, y: 40 },
   visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: "easeOut" } },
 };
