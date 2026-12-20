@@ -12,7 +12,7 @@ const Bottombar = () => {
               return (
                 <li key={ link.label }
                   className={`bottombar-links group
-                    ${isActive & 'bg-red-300'}`}
+                    ${isActive ? 'bg-red-300' : ''}`}
                   >
                   <Link
                     to = {link.route}
