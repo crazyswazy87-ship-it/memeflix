@@ -24,9 +24,20 @@ const Home = () => {
     isFetchingNextPage,
   } = useGetRecentPosts();
 
-  // flatten pages; cached pages render instantly while fresh data loads behind them
-  // Free-mode feed window: retain/render at most 30 posts (3 x 10-post pages).
-  const posts = data?.pages.flatMap((page) => page?.documents ?? []).slice(0, 30);
+  // SDLR ranks only the bounded, already-cached 30-post window.
+  const rawPosts = useMemo(
+    () => data?.pages.flatMap((page) => page?.documents ?? []).slice(0, 30) ?? [],
+    [data?.pages],
+  );
+  const { data: following } = useGetFollowing(user?.id);
+  const followedCreatorIds = useMemo(
+    () => new Set((following ?? []).map((item) => String(item.followingId ?? "")).filter(Boolean)),
+    [following],
+  );
+  const posts = useMemo(
+    () => rankSdlrPosts(rawPosts as unknown as Post[], { followedCreatorIds }),
+    [rawPosts, followedCreatorIds],
+  );
 
   // Keep the feed bounded; the query retains only the latest three 10-post pages.
   // invisible sentinel: start loading the next 10 posts before the user hits the bottom
