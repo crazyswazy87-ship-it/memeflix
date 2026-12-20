@@ -378,18 +378,6 @@ const SignupForm = () => {
     updatePupil(value);
   };
 
-  const handleOTPChange = (
-    e: ChangeEvent<HTMLInputElement>,
-  ) => {
-    const value = e.target.value
-      .replace(/\D/g, "")
-      .slice(0, 6);
-
-    setOtp(value);
-    clearError();
-    updatePupil(value);
-  };
-
   const handleNameChange = (
     e: ChangeEvent<HTMLInputElement>,
   ) => {
@@ -516,10 +504,6 @@ const SignupForm = () => {
 
   const isPeeking =
     isEyesCovered && showPassword;
-
-  const shouldCoverEyes =
-    focusedField === "password" ||
-    focusedField === "confirmPassword";
 
   const animalWatchingOtp =
     focusedField === "otp" ||
