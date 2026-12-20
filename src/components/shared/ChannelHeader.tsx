@@ -74,12 +74,6 @@ const ChevronDown = () => (
   </Icon>
 );
 
-const ChevronRight = () => (
-  <Icon>
-    <path d="m9 6 6 6-6 6" />
-  </Icon>
-);
-
 const MixIcon = () => (
   <Icon size={20}>
     <circle cx="12" cy="12" r="2" />
@@ -88,27 +82,6 @@ const MixIcon = () => (
     <path d="M4.9 4.9a10 10 0 0 0 0 14.2" />
     <path d="M19.1 4.9a10 10 0 0 1 0 14.2" />
   </Icon>
-);
-
-const MusicCircle = () => (
-  <Icon size={20}>
-    <circle cx="12" cy="12" r="10" />
-    <path d="m10 8 6 4-6 4z" fill="currentColor" />
-  </Icon>
-);
-
-const DotsIcon = () => (
-  <svg
-    width="24"
-    height="24"
-    viewBox="0 0 24 24"
-    fill="currentColor"
-    aria-hidden="true"
-  >
-    <circle cx="12" cy="5" r="1.8" />
-    <circle cx="12" cy="12" r="1.8" />
-    <circle cx="12" cy="19" r="1.8" />
-  </svg>
 );
 
 const VerifiedBadge = () => (
