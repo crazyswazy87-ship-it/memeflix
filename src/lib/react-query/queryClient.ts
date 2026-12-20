@@ -45,7 +45,7 @@ export const queryClient = new QueryClient({
 /* Persistence (instant paint from cache, refresh in background)       */
 /* ------------------------------------------------------------------ */
 
-const STORAGE_KEY = "memeflix-query-cache-v1";
+const STORAGE_KEY_PREFIX = "memeflix-query-cache-v2:";
 
 /** Bump when the shape of cached data changes so old caches are dropped. */
 export const CACHE_BUSTER = "2";
@@ -63,17 +63,24 @@ const PERSISTED_ROOT_KEYS = new Set<string>([
 export const shouldPersistQuery = (queryKey: readonly unknown[]): boolean =>
   typeof queryKey[0] === "string" && PERSISTED_ROOT_KEYS.has(queryKey[0]);
 
-export const persister = createSyncStoragePersister({
-  storage: typeof window !== "undefined" ? window.localStorage : undefined,
-  key: STORAGE_KEY,
-  throttleTime: 2000,
-});
+/** Keep offline feed snapshots isolated per signed-in account on shared devices. */
+export function createUserPersister(userId: string) {
+  return createSyncStoragePersister({
+    storage: typeof window !== "undefined" ? window.localStorage : undefined,
+    key: STORAGE_KEY_PREFIX + (userId || "anonymous"),
+    throttleTime: 2000,
+  });
+}
 
 /** Must be called on sign-out so the next user never sees the previous user's cache. */
 export function clearPersistedCache(): void {
   try {
     queryClient.clear();
-    window.localStorage.removeItem(STORAGE_KEY);
+    // Remove all account partitions on sign-out.
+    for (let i = window.localStorage.length - 1; i >= 0; i--) {
+      const key = window.localStorage.key(i);
+      if (key?.startsWith(STORAGE_KEY_PREFIX)) window.localStorage.removeItem(key);
+    }
   } catch {
     /* storage can be unavailable (private mode) - nothing to clear */
   }
