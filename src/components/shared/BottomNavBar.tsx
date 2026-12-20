@@ -51,13 +51,11 @@ const NAV_ITEMS: NavItem[] = [
 ]
 
 interface BottomNavBarProps {
-  defaultActive?: string
   onChange?: (id: string) => void
   className?: string
 }
 
 export function BottomNavBar({
-  defaultActive = "home",
   onChange,
   className = "",
 }: BottomNavBarProps) {
